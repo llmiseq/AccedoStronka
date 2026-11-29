@@ -41,9 +41,6 @@ const videoTitles = {
 const languageStorageKey = "accedo-language";
 const translationKeys = { ja: "jp", "zh-Hans": "zh" };
 
-// Temporary preview tiles. Replace these entries with approved sponsor names, links and logos.
-const sponsors = [{ name: "TEST1" }, { name: "TEST2" }];
-
 function deviceLanguage() {
   return detectLanguage([...(navigator.languages || []), navigator.language || ""]);
 }
@@ -158,6 +155,15 @@ export default function App() {
         <EducationSection id="purpose" content={education[lang].purpose} />
 
         <section id="scenarios" className="section scenario-section">
+          <svg className="technology-backdrop scenario-tech-backdrop" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M600 200 0 620M600 200 120 620M600 200 240 620M600 200 360 620M600 200 480 620M600 200 600 620M600 200 720 620M600 200 840 620M600 200 960 620M600 200 1080 620M600 200 1200 620" />
+              <path d="M0 270H1200M0 330H1200M0 405H1200M0 500H1200M0 610H1200" />
+              <ellipse cx="600" cy="235" rx="420" ry="150" />
+              <ellipse cx="600" cy="235" rx="300" ry="106" />
+            </g>
+            <g fill="currentColor"><circle cx="600" cy="200" r="4"/><circle cx="900" cy="240" r="3"/><circle cx="380" cy="180" r="3"/></g>
+          </svg>
           <canvas className="scenario-backdrop" aria-hidden="true" />
           <div className="wrap scenario-layout">
             <div className="scenario-intro" data-reveal>
@@ -180,15 +186,6 @@ export default function App() {
         </section>
 
         <section id="technology" className="section technology-section">
-          <svg className="technology-backdrop" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              <path d="M600 200 0 620M600 200 120 620M600 200 240 620M600 200 360 620M600 200 480 620M600 200 600 620M600 200 720 620M600 200 840 620M600 200 960 620M600 200 1080 620M600 200 1200 620" />
-              <path d="M0 270H1200M0 330H1200M0 405H1200M0 500H1200M0 610H1200" />
-              <ellipse cx="600" cy="235" rx="420" ry="150" />
-              <ellipse cx="600" cy="235" rx="300" ry="106" />
-            </g>
-            <g fill="currentColor"><circle cx="600" cy="200" r="4"/><circle cx="900" cy="240" r="3"/><circle cx="380" cy="180" r="3"/></g>
-          </svg>
           <div className="wrap">
             <h2 data-reveal>{labels.tech}</h2>
             <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 technology-grid">
@@ -274,15 +271,6 @@ export default function App() {
               <p className="sponsor-eyebrow">{text.sponsorKicker}</p>
               <h2>{text.sponsors}</h2>
               <p>{text.sponsorLead}</p>
-            </div>
-            <div className="sponsor-showcase">
-              <ul className="sponsor-logos" aria-label={text.sponsors}>
-                {sponsors.map(({ name, url, logo }) => (
-                  <li className={logo ? "sponsor-logo" : "sponsor-placeholder"} key={name}>
-                    {logo ? <a href={url}><img src={assets + logo} alt={name} loading="lazy" /></a> : <><span className="sponsor-placeholder-name">{name}</span><span className="sponsor-placeholder-label">{text.sponsorPreview}</span></>}
-                  </li>
-                ))}
-              </ul>
             </div>
             <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship}<Arrow /></a>
           </div>
