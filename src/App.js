@@ -7,7 +7,6 @@ import CookieNotice from "./components/CookieNotice";
 import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
 import Documentation from "./components/Documentation";
-import Recognition from "./components/Recognition";
 import privacyCopy from "./i18n/privacy";
 import messages, { detectLanguage } from "./i18n/showcase";
 import experienceFor from "./i18n/experience";
@@ -105,6 +104,18 @@ export default function App() {
       <Header text={text} labels={labels} language={language} setLanguage={setLanguage} />
       <main className={paused ? "site-main motion-paused" : "site-main"}>
         <section id="hero" className="hero">
+          <div className="hero-space" aria-hidden="true">
+            <span className="space-word">SPACE</span>
+            <svg className="space-stars" viewBox="0 0 1000 500" preserveAspectRatio="none">
+              <g fill="currentColor">
+                <circle cx="85" cy="68" r="1.4"/><circle cx="190" cy="145" r="1"/><circle cx="314" cy="54" r="1.2"/>
+                <circle cx="441" cy="106" r="1"/><circle cx="565" cy="52" r="1.5"/><circle cx="708" cy="132" r="1"/>
+                <circle cx="844" cy="62" r="1.3"/><circle cx="932" cy="167" r="1"/><circle cx="118" cy="338" r="1"/>
+                <circle cx="292" cy="264" r="1.2"/><circle cx="493" cy="392" r="1"/><circle cx="648" cy="286" r="1.4"/>
+                <circle cx="826" cy="375" r="1"/><circle cx="946" cy="302" r="1.2"/>
+              </g>
+            </svg>
+          </div>
           <div className="hero-orbit" aria-hidden="true">
             <span className="orbit-ring orbit-ring-one" />
             <span className="orbit-ring orbit-ring-two" />
@@ -194,8 +205,6 @@ export default function App() {
         </section>
 
         <EducationSection id="development" content={education[lang].development} />
-        <Recognition lang={lang} sourceUrl={school.article} />
-
         <PrototypeGallery assets={assets} labels={labels} experience={experience} />
 
         <section id="team" className="section people">
@@ -265,10 +274,8 @@ export default function App() {
               <p className="sponsor-eyebrow">{text.sponsorKicker}</p>
               <h2>{text.sponsors}</h2>
               <p>{text.sponsorLead}</p>
-              <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship}</a>
             </div>
             <div className="sponsor-showcase">
-              <p className="sponsor-preview-label">{text.sponsorPreview}</p>
               <ul className="sponsor-logos" aria-label={text.sponsors}>
                 {sponsors.map(({ name, url, logo }) => (
                   <li className={logo ? "sponsor-logo" : "sponsor-placeholder"} key={name}>
@@ -277,6 +284,7 @@ export default function App() {
                 ))}
               </ul>
             </div>
+            <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship}<Arrow /></a>
           </div>
         </section>
 

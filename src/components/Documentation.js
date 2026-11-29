@@ -12,6 +12,12 @@ const copy = {
   th: ["ดาวน์โหลด", "เอกสารทางเทคนิคของโครงการมีทั้งภาษาโปแลนด์และภาษาอังกฤษ โดยจะรวบรวมเอกสารเพิ่มเติมไว้ที่นี่", "เอกสาร Accedo · ภาษาโปแลนด์", "เอกสาร Accedo · ภาษาอังกฤษ", "ดาวน์โหลด PDF"],
   ru: ["Файлы для скачивания", "Техническая документация проекта на польском и английском языках. Дополнительные материалы будут собираться здесь.", "Документация Accedo · польский", "Документация Accedo · английский", "Скачать PDF"],
 };
+const kickerCopy = {
+  pl: "PLIKI PROJEKTU ACCEDO", en: "ACCEDO PROJECT FILES", de: "ACCEDO PROJEKTDATEIEN",
+  fr: "FICHIERS DU PROJET ACCEDO", es: "ARCHIVOS DEL PROYECTO ACCEDO", "zh-Hans": "ACCEDO 项目文件",
+  "zh-Hant": "ACCEDO 專案檔案", ko: "ACCEDO 프로젝트 파일", ja: "ACCEDO プロジェクト資料",
+  ar: "ملفات مشروع ACCEDO", th: "ไฟล์โครงการ ACCEDO", ru: "ФАЙЛЫ ПРОЕКТА ACCEDO",
+};
 
 export default function Documentation({ lang, assets }) {
   const [title, description, polishLabel, englishLabel, downloadLabel] = copy[lang] || copy.en;
@@ -24,7 +30,7 @@ export default function Documentation({ lang, assets }) {
     <section id="downloads" className="section downloads-section" aria-labelledby="downloads-title">
       <div className="wrap downloads-inner">
         <div className="downloads-heading" data-reveal>
-          <p className="downloads-kicker">ACCEDO · PDF</p>
+          <p className="downloads-kicker">{kickerCopy[lang] || kickerCopy.en}</p>
           <h2 id="downloads-title">{title}</h2>
           <p>{description}</p>
         </div>

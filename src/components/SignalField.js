@@ -165,13 +165,13 @@ export default function SignalField({ paused }) {
           controllerY - 0.43 + 0.69 * Math.sin(angle),
           -0.16 + 0.11 * Math.cos(angle),
         ));
-        trace(halo, "#e2ebf7", true);
+        trace(halo, "#e2ebf7", true, "#c8d5e8");
         const innerHalo = radians.map(angle => project(
           controllerX + 0.405 * Math.cos(angle),
           controllerY - 0.43 + 0.63 * Math.sin(angle),
           -0.145 + 0.10 * Math.cos(angle),
         ));
-        trace(innerHalo, "#8499b8", true);
+        trace(innerHalo, "#8499b8", true, "#131f35");
 
         // Bridge between the large halo and the hand-held body.
         trace([
