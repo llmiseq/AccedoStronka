@@ -5,6 +5,7 @@ import PageEffects from "./components/PageEffects";
 import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
 import Documentation from "./components/Documentation";
+import Recognition from "./components/Recognition";
 import messages, { detectLanguage } from "./i18n/showcase";
 import experienceFor from "./i18n/experience";
 import education from "./i18n/education";
@@ -175,6 +176,7 @@ export default function App() {
         </section>
 
         <EducationSection id="development" content={education[lang].development} />
+        <Recognition lang={lang} sourceUrl={school.article} />
 
         <PrototypeGallery assets={assets} labels={labels} experience={experience} />
         <Documentation lang={lang} assets={assets} />

@@ -284,6 +284,26 @@ html { scroll-padding-top: var(--header-offset, 84px); }
 .scenario-grid h3 { font-size: 1.23rem; margin-bottom: 9px; }
 .scenario-grid p { color: var(--muted); font-size: 0.95rem; }
 
+.recognition-section { overflow: hidden; background: #192336; border-bottom: 1px solid var(--line); }
+.recognition-intro { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
+.recognition-eyebrow { margin-bottom: 13px; color: var(--accent); font-size: .77rem; font-weight: 750; letter-spacing: .16em; }
+.recognition-lead { max-width: 70ch; margin-top: 16px; color: var(--muted); }
+.recognition-source { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 12px 15px; border: 1px solid #526480; border-radius: 6px; color: var(--white); font-weight: 650; }
+.recognition-source:hover { border-color: var(--accent); background: #22314a; }
+.recognition-source span { color: var(--accent); }
+.recognition-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.recognition-grid li { min-height: 174px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; border: 1px solid #3c4b64; border-radius: 8px; background: #151f31; }
+.recognition-year { display: inline-flex; align-items: center; min-height: 24px; margin-bottom: 17px; color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .08em; }
+.recognition-grid h3 { font-size: 1.08rem; line-height: 1.35; }
+.recognition-grid p { margin-top: auto; padding-top: 15px; color: var(--muted); font-size: .9rem; }
+@media (max-width: 760px) {
+  .recognition-intro { align-items: flex-start; flex-direction: column; }
+  .recognition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .recognition-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .gallery-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: #101521; }
 .gallery-trigger:focus-visible { outline-offset: -5px; }
 .gallery-trigger img { transition: transform 300ms ease-out; }
