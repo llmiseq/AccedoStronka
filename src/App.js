@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import SignalField from "./components/SignalField";
 import PageEffects from "./components/PageEffects";
+import AccessibilityWidget from "./components/AccessibilityWidget";
+import CookieNotice from "./components/CookieNotice";
 import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
 import Documentation from "./components/Documentation";
@@ -98,6 +100,8 @@ export default function App() {
   return (
     <>
       <PageEffects language={lang} paused={paused} />
+      <AccessibilityWidget language={lang} />
+      <CookieNotice language={lang} />
       <Header text={text} labels={labels} language={language} setLanguage={setLanguage} />
       <main className={paused ? "site-main motion-paused" : "site-main"}>
         <section id="hero" className="hero">
@@ -244,7 +248,10 @@ export default function App() {
 
         <section id="sponsors" className="sponsor-strip">
           <div className="wrap sponsor-inner">
-            <h2>{text.sponsors}</h2>
+            <div className="sponsor-heading">
+              <h2>{text.sponsors}</h2>
+              <p>{text.sponsorLead}</p>
+            </div>
             <ul className="sponsor-logos" aria-label={text.sponsors}>
               {sponsors.map(({ name, url, logo }) => (
                 <li className={logo ? "sponsor-logo" : "sponsor-placeholder"} key={name}>
@@ -252,7 +259,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
-            <a className="text-link" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship} <Arrow /></a>
+            <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship} <Arrow /></a>
           </div>
         </section>
 

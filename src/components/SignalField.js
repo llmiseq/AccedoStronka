@@ -158,23 +158,38 @@ export default function SignalField({ paused }) {
         const controllerX = side * 2.62;
         const controllerY = 0.84 + 0.09 * Math.sin(time * 1.7 + side);
         const grip = [
-          project(controllerX - side * 0.18, controllerY + 0.13, -0.35),
-          project(controllerX - side * 0.18, controllerY + 0.65, -0.25),
-          project(controllerX - side * 0.05, controllerY + 0.76, -0.22),
-          project(controllerX + side * 0.13, controllerY + 0.71, -0.25),
-          project(controllerX + side * 0.22, controllerY + 0.16, -0.35),
+          project(controllerX - side * 0.15, controllerY + 0.08, -0.38),
+          project(controllerX - side * 0.17, controllerY + 0.50, -0.35),
+          project(controllerX - side * 0.11, controllerY + 0.66, -0.32),
+          project(controllerX + side * 0.11, controllerY + 0.68, -0.32),
+          project(controllerX + side * 0.18, controllerY + 0.49, -0.35),
+          project(controllerX + side * 0.15, controllerY + 0.09, -0.39),
         ];
-        trace(grip, "#8fabd9", true, "#203556");
-        for (const radius of [0.48, 0.39]) {
-          const ring = radians.map(angle => project(
-            controllerX + radius * Math.cos(angle),
-            controllerY - 0.11 + radius * Math.sin(angle) * 0.63,
-            -0.35 + radius * Math.sin(angle) * 0.58,
-          ));
-          trace(ring, "#8fabd9", true);
-        }
-        const joystick = radians.map(angle => project(controllerX + 0.078 * Math.cos(angle), controllerY + 0.08 + 0.056 * Math.sin(angle), -0.42));
+        trace(grip, "#acc7f3", true, "#263b5b");
+        // Distinctive Quest Touch tracking halo, set above the compact controller body.
+        const halo = radians.map(angle => project(
+          controllerX + 0.43 * Math.cos(angle),
+          controllerY - 0.32 + 0.54 * Math.sin(angle),
+          -0.19 + 0.10 * Math.cos(angle),
+        ));
+        trace(halo, "#aecaff", true);
+        trace([
+          project(controllerX - side * 0.10, controllerY + 0.03, -0.35),
+          project(controllerX - side * 0.08, controllerY - 0.30, -0.21),
+        ], "#819fd2");
+        const button = (x, y, radius, color = "#b4cdff") => {
+          const points = radians.map(angle => project(controllerX + x + radius * Math.cos(angle), controllerY + y + radius * Math.sin(angle), -0.43));
+          trace(points, color, true, "#142238");
+        };
+        button(-side * 0.075, -0.015, 0.065);
+        button(side * 0.105, -0.05, 0.045, "#8fabd9");
+        button(side * 0.105, 0.055, 0.045, "#8fabd9");
+        const joystick = radians.map(angle => project(controllerX - side * 0.08 + 0.085 * Math.cos(angle), controllerY + 0.17 + 0.063 * Math.sin(angle), -0.47));
         trace(joystick, "#b4cdff", true, "#121f33");
+        trace([
+          project(controllerX - side * 0.16, controllerY + 0.53, -0.34),
+          project(controllerX + side * 0.16, controllerY + 0.53, -0.34),
+        ], "#7896c9");
       }
 
       const [x, y] = orbit[Math.floor(time * 22) % samples];
