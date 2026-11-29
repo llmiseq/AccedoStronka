@@ -23,6 +23,7 @@ export default function Header({ text, labels, language, setLanguage }) {
           <a href="#gallery">{labels.gallery}</a>
           <a href="#team">{text.team}</a>
           <a href="#sponsors">{text.sponsors}</a>
+          <a href="#downloads">{text.downloads}</a>
           <a href="#contact">{text.contact}</a>
         </nav>
         <label className="language-picker">

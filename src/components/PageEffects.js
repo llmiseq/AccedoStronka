@@ -38,9 +38,11 @@ function drawPerspective(context, width, height, phase, rtl) {
 
 export default function PageEffects({ language, paused }) {
   const progress = useRef(null);
+  const verticalProgress = useRef(null);
 
   useEffect(() => {
     const bar = progress.current;
+    const vertical = verticalProgress.current;
     const root = document.documentElement;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const header = document.querySelector(".site-header");
@@ -79,6 +81,13 @@ export default function PageEffects({ language, paused }) {
       frame = undefined;
       const fraction = clamp(window.scrollY / scrollRange);
       bar.style.transform = `scaleX(${fraction})`;
+      if (vertical) {
+        const centered = root.dir === "rtl" ? "50%" : "-50%";
+        vertical.style.transform = `translateX(${centered}) scaleY(${fraction})`;
+        const thumb = vertical.parentElement.querySelector(".vertical-progress-thumb");
+        const trackHeight = vertical.parentElement.clientHeight;
+        thumb.style.transform = `translate(${centered}, ${fraction * Math.max(0, trackHeight - thumb.offsetHeight)}px)`;
+      }
 
       if (hero) {
         const amount = motion.matches || paused ? 0 : clamp(window.scrollY / heroHeight);
@@ -141,5 +150,18 @@ export default function PageEffects({ language, paused }) {
     };
   }, [language, paused]);
 
-  return <div className="reading-progress" aria-hidden="true" ref={progress} />;
+  return (
+    <>
+      <div className="reading-progress" aria-hidden="true" ref={progress} />
+      <div className="vertical-progress" aria-hidden="true">
+        <span className="vertical-progress-track" />
+        <span className="vertical-progress-fill" ref={verticalProgress} />
+        <span className="vertical-progress-thumb">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M3.5 13.2v-1.1a8.5 8.5 0 0 1 17 0v1.1M3.5 12.1H7a2 2 0 0 1 2 2v3.1a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2v-5.1Zm17 0H17a2 2 0 0 0-2 2v3.1a2 2 0 0 0 2 2h1.5a2 2 0 0 0 2-2v-5.1Z" />
+          </svg>
+        </span>
+      </div>
+    </>
+  );
 }

@@ -6,6 +6,7 @@ import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
 import Documentation from "./components/Documentation";
 import Recognition from "./components/Recognition";
+import privacyCopy from "./i18n/privacy";
 import messages, { detectLanguage } from "./i18n/showcase";
 import experienceFor from "./i18n/experience";
 import education from "./i18n/education";
@@ -39,8 +40,8 @@ const videoTitles = {
 const languageStorageKey = "accedo-language";
 const translationKeys = { ja: "jp", "zh-Hans": "zh" };
 
-// Add confirmed sponsors with their name, website and logo filename in public/assets.
-const sponsors = [];
+// Temporary preview tiles. Replace these entries with approved sponsor names, links and logos.
+const sponsors = [{ name: "TEST1" }, { name: "TEST2" }];
 
 function deviceLanguage() {
   return detectLanguage([...(navigator.languages || []), navigator.language || ""]);
@@ -70,7 +71,7 @@ export default function App() {
   const modules = modulesFor(lang);
   const experience = experienceFor(lang);
   const mentors = [...project.supervisors.school, ...project.supervisors.academic];
-  const contactEmail = project.team.members[0].email;
+  const privacy = privacyCopy[lang] || privacyCopy.en;
 
   useEffect(() => {
     const updateLanguage = () => setAutomaticLanguage(deviceLanguage());
@@ -179,14 +180,27 @@ export default function App() {
         <Recognition lang={lang} sourceUrl={school.article} />
 
         <PrototypeGallery assets={assets} labels={labels} experience={experience} />
-        <Documentation lang={lang} assets={assets} />
 
         <section id="team" className="section people">
           <div className="wrap">
             <h2 data-reveal>{text.ourTeam}</h2>
             <ul className="people-list">
               {project.team.members.map(member => (
-                <li key={member.email} data-reveal><a href={`mailto:${member.email}`}>{member.name} <Arrow /></a></li>
+                <li className="team-card" key={member.email} data-reveal>
+                  <a className="team-email" href={`mailto:${member.email}`}>
+                    <strong>{member.name}</strong><span><bdi>{member.email}</bdi><Arrow /></span>
+                  </a>
+                  {member.name === "Jakub Michalik" && (
+                    <div className="team-socials" aria-label="Profile links">
+                      <a href="https://www.linkedin.com/in/jakub-michalik-07b7513a0/" target="_blank" rel="noreferrer" aria-label="Jakub Michalik on LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v5.9h-3.7v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2v-11Z" /></svg>
+                      </a>
+                      <a href="https://github.com/llmiseq" target="_blank" rel="noreferrer" aria-label="Jakub Michalik on GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .4.4.8 1 .8 2v3.4c0 .3.2.7.8.6A11.3 11.3 0 0 0 12 .8Z" /></svg>
+                      </a>
+                    </div>
+                  )}
+                </li>
               ))}
             </ul>
             <div className="support-grid">
@@ -201,12 +215,19 @@ export default function App() {
               </section>
               <section id="institutions">
                 <h3 data-reveal>{text.partners}</h3>
+                <div className="institution-cards">
                 {project.institutions.items.map((institution, index) => (
-                  <a className="institution support-row" href={institution.url} key={institution.url} data-reveal>
+                  <a className={`institution-card${index === 0 ? " institution-card-featured" : ""}`} href={institution.url} key={institution.url} data-reveal>
                     <img src={assets + ["sobieski.png", "us_logo.png"][index]} alt="" loading="lazy" />
-                    <strong>{text.institutions?.[index] || institution.name} <Arrow /></strong>
+                    <span className="institution-card-copy">
+                      <strong>{text.institutions?.[index] || institution.name}</strong>
+                      <span>{institution.desc}</span>
+                      <small>{institution.location}</small>
+                    </span>
+                    <Arrow />
                   </a>
                 ))}
+                </div>
               </section>
             </div>
           </div>
@@ -224,16 +245,18 @@ export default function App() {
         <section id="sponsors" className="sponsor-strip">
           <div className="wrap sponsor-inner">
             <h2>{text.sponsors}</h2>
-            {sponsors.length > 0 && (
-              <ul className="sponsor-logos">
-                {sponsors.map(({ name, url, logo }) => (
-                  <li key={name}><a href={url}><img src={assets + logo} alt={name} loading="lazy" /></a></li>
-                ))}
-              </ul>
-            )}
-            <a className="text-link" href={`mailto:${contactEmail}`}>{text.sponsorship} <Arrow /></a>
+            <ul className="sponsor-logos" aria-label={text.sponsors}>
+              {sponsors.map(({ name, url, logo }) => (
+                <li className={logo ? "sponsor-logo" : "sponsor-placeholder"} key={name}>
+                  {logo ? <a href={url}><img src={assets + logo} alt={name} loading="lazy" /></a> : <span>{name}</span>}
+                </li>
+              ))}
+            </ul>
+            <a className="text-link" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship} <Arrow /></a>
           </div>
         </section>
+
+        <Documentation lang={lang} assets={assets} />
 
       </main>
       <footer id="contact" className="site-footer">
@@ -269,6 +292,12 @@ export default function App() {
               </dl>
             </details>
           </div>
+        </div>
+        <div className="wrap privacy-note" lang={lang}>
+          <details>
+            <summary>{privacy.title}</summary>
+            <p>{privacy.body}</p>
+          </details>
         </div>
         <div className="wrap"><p className="site-credit">{text.siteCredit} <bdi>Jakub Michalik</bdi></p></div>
       </footer>

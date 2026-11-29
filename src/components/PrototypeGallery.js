@@ -1,13 +1,22 @@
 import { useRef, useState } from "react";
 
-const frames = ["vr-headset", "vr-classroom", "vr-exercise", "prototype-editor", "scene-layout", "classroom-scene"];
+const frames = [
+  { name: "vr-headset", src: "gallery/vr-headset.webp" },
+  { name: "vr-classroom", src: "gallery/vr-classroom.webp" },
+  { name: "vr-exercise", src: "gallery/vr-exercise.webp" },
+  { name: "prototype-editor", src: "gallery/prototype-editor.webp" },
+  { name: "scene-layout", src: "gallery/scene-layout.webp" },
+  { name: "classroom-scene", src: "gallery/classroom-scene.webp" },
+  { name: "classroom-support", src: "gallery/classroom-support.jpg" },
+  { name: "film-headset", src: "accedo-film-poster.jpg" },
+];
 
 export default function PrototypeGallery({ assets, labels, experience }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
   const [current, setCurrent] = useState(0);
   const [visited, setVisited] = useState(false);
-  const frameUrl = index => `${assets}gallery/${frames[index]}.webp`;
+  const frameUrl = index => `${assets}${frames[index].src}`;
   const advance = offset => setCurrent(index => (index + offset + frames.length) % frames.length);
 
   function open(event, index) {
@@ -30,7 +39,7 @@ export default function PrototypeGallery({ assets, labels, experience }) {
         <h2 id="gallery-title" data-reveal>{labels.gallery}</h2>
         <div className="row row-cols-2 row-cols-lg-3 g-3 gallery-grid">
           {frames.map((frame, index) => (
-            <div className="col" key={frame}>
+            <div className="col" key={frame.name}>
               <figure data-reveal data-scroll-motion>
                 <button className="gallery-trigger" type="button" onClick={event => open(event, index)} aria-label={`${experience.enlarge}: ${labels.captions[index]}`}>
                   <img src={frameUrl(index)} alt="" width="960" height="540" loading="lazy" />
@@ -49,7 +58,7 @@ export default function PrototypeGallery({ assets, labels, experience }) {
         </div>
         <div className="gallery-slides">
           {visited && frames.map((frame, index) => (
-            <img key={frame} className={index === current ? "active-slide" : ""}
+            <img key={frame.name} className={index === current ? "active-slide" : ""}
               src={frameUrl(index)} alt="" width="960" height="540" />
           ))}
         </div>
