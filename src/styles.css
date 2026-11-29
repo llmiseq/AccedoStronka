@@ -588,3 +588,16 @@ html { scroll-padding-top: var(--header-offset, 84px); }
 .school-records[open] summary { margin-bottom: .75rem; }
 .site-credit { border-top: 1px solid var(--line); padding-block: 16px; color: var(--muted); font-size: .87rem; }
 .site-credit bdi { color: var(--ink); }
+
+.documentation { border-block: 1px solid var(--line); }
+.documentation-inner { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: clamp(26px, 5vw, 72px); align-items: center; }
+.documentation-inner img { width: 100%; height: auto; border-radius: 8px; }
+.documentation-inner p { max-width: 58ch; margin: 18px 0; color: var(--muted); }
+.doc-downloads { display: flex; flex-wrap: wrap; gap: 12px; }
+.doc-downloads a { padding: 12px 15px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 6px; }
+.doc-downloads a:is(:hover,:focus-visible) { border-color: var(--accent); }
+.doc-downloads small { color: var(--muted); }
+@media (max-width: 680px) {
+  .documentation-inner { grid-template-columns: minmax(0,1fr); }
+  .documentation-inner img { max-width: 225px; }
+}

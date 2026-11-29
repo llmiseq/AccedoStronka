@@ -4,6 +4,7 @@ import SignalField from "./components/SignalField";
 import PageEffects from "./components/PageEffects";
 import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
+import Documentation from "./components/Documentation";
 import messages, { detectLanguage } from "./i18n/showcase";
 import experienceFor from "./i18n/experience";
 import education from "./i18n/education";
@@ -176,6 +177,7 @@ export default function App() {
         <EducationSection id="development" content={education[lang].development} />
 
         <PrototypeGallery assets={assets} labels={labels} experience={experience} />
+        <Documentation lang={lang} assets={assets} />
 
         <section id="team" className="section people">
           <div className="wrap">
