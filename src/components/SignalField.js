@@ -26,7 +26,7 @@ export default function SignalField({ paused }) {
 
     function draw() {
       const time = elapsed.current;
-      const scale = Math.min(width / 7.4, height / 4.55);
+      const scale = Math.min(width / 7.2, height / 4.55);
       const yaw = -0.42 + 0.53 * Math.sin(time * 0.64) + pointerX * 0.28;
       const pitch = 0.21 + 0.11 * Math.cos(time * 0.6) - pointerY * 0.19;
       const lift = 5 * Math.sin(time * 1.05);
@@ -156,40 +156,62 @@ export default function SignalField({ paused }) {
         }
 
         const controllerX = side * 2.62;
-        const controllerY = 0.84 + 0.09 * Math.sin(time * 1.7 + side);
-        const grip = [
-          project(controllerX - side * 0.15, controllerY + 0.08, -0.38),
-          project(controllerX - side * 0.17, controllerY + 0.50, -0.35),
-          project(controllerX - side * 0.11, controllerY + 0.66, -0.32),
-          project(controllerX + side * 0.11, controllerY + 0.68, -0.32),
-          project(controllerX + side * 0.18, controllerY + 0.49, -0.35),
-          project(controllerX + side * 0.15, controllerY + 0.09, -0.39),
-        ];
-        trace(grip, "#acc7f3", true, "#263b5b");
-        // Distinctive Quest Touch tracking halo, set above the compact controller body.
+        const controllerY = 0.82 + 0.07 * Math.sin(time * 1.7 + side);
+        const shellPoint = (x, y, z = -0.39) => project(controllerX + x, controllerY + y, z);
+
+        // Quest Touch silhouette: a broad tracking loop rises from the controller's shoulder.
         const halo = radians.map(angle => project(
-          controllerX + 0.43 * Math.cos(angle),
-          controllerY - 0.32 + 0.54 * Math.sin(angle),
-          -0.19 + 0.10 * Math.cos(angle),
+          controllerX + 0.46 * Math.cos(angle),
+          controllerY - 0.43 + 0.69 * Math.sin(angle),
+          -0.16 + 0.11 * Math.cos(angle),
         ));
-        trace(halo, "#aecaff", true);
+        trace(halo, "#e2ebf7", true);
+        const innerHalo = radians.map(angle => project(
+          controllerX + 0.405 * Math.cos(angle),
+          controllerY - 0.43 + 0.63 * Math.sin(angle),
+          -0.145 + 0.10 * Math.cos(angle),
+        ));
+        trace(innerHalo, "#8499b8", true);
+
+        // Bridge between the large halo and the hand-held body.
         trace([
-          project(controllerX - side * 0.10, controllerY + 0.03, -0.35),
-          project(controllerX - side * 0.08, controllerY - 0.30, -0.21),
-        ], "#819fd2");
-        const button = (x, y, radius, color = "#b4cdff") => {
-          const points = radians.map(angle => project(controllerX + x + radius * Math.cos(angle), controllerY + y + radius * Math.sin(angle), -0.43));
-          trace(points, color, true, "#142238");
+          shellPoint(-side * 0.15, 0.10, -0.32),
+          shellPoint(-side * 0.23, -0.20, -0.25),
+          shellPoint(-side * 0.39, -0.48, -0.20),
+        ], "#d9e4f3");
+        trace([
+          shellPoint(-side * 0.12, 0.10, -0.40),
+          shellPoint(-side * 0.20, -0.20, -0.29),
+          shellPoint(-side * 0.35, -0.46, -0.22),
+        ], "#869ab8");
+
+        // Rounded top plate with thumb stick, face buttons and the small system button.
+        const cap = [
+          shellPoint(-side * 0.20, -0.01), shellPoint(-side * 0.19, 0.14),
+          shellPoint(-side * 0.10, 0.23), shellPoint(side * 0.11, 0.23),
+          shellPoint(side * 0.20, 0.14), shellPoint(side * 0.20, -0.01),
+        ];
+        trace(cap, "#e2ebf7", true, "#d5e0ee");
+        trace([shellPoint(-side * 0.17, 0.04, -0.43), shellPoint(side * 0.16, 0.04, -0.43)], "#899bb5");
+        const button = (x, y, radius, fill) => {
+          const points = radians.map(angle => shellPoint(x + radius * Math.cos(angle), y + radius * Math.sin(angle), -0.46));
+          trace(points, "#f3f6fb", true, fill);
         };
-        button(-side * 0.075, -0.015, 0.065);
-        button(side * 0.105, -0.05, 0.045, "#8fabd9");
-        button(side * 0.105, 0.055, 0.045, "#8fabd9");
-        const joystick = radians.map(angle => project(controllerX - side * 0.08 + 0.085 * Math.cos(angle), controllerY + 0.17 + 0.063 * Math.sin(angle), -0.47));
-        trace(joystick, "#b4cdff", true, "#121f33");
-        trace([
-          project(controllerX - side * 0.16, controllerY + 0.53, -0.34),
-          project(controllerX + side * 0.16, controllerY + 0.53, -0.34),
-        ], "#7896c9");
+        button(-side * 0.055, 0.02, 0.052, "#364961");
+        button(side * 0.105, 0.045, 0.037, "#536881");
+        button(side * 0.105, -0.045, 0.037, "#536881");
+        button(-side * 0.12, -0.055, 0.073, "#27384e");
+        button(-side * 0.12, -0.055, 0.031, "#b5c7dc");
+
+        // Tapered white grip and the visible trigger at its top edge.
+        const grip = [
+          shellPoint(-side * 0.19, 0.13, -0.34), shellPoint(-side * 0.17, 0.46, -0.31),
+          shellPoint(-side * 0.12, 0.67, -0.29), shellPoint(side * 0.12, 0.68, -0.29),
+          shellPoint(side * 0.18, 0.48, -0.31), shellPoint(side * 0.20, 0.15, -0.34),
+        ];
+        trace(grip, "#e8eef7", true, "#d1dceb");
+        trace([shellPoint(-side * 0.13, 0.19, -0.36), shellPoint(side * 0.13, 0.19, -0.36)], "#899bb5");
+        trace([shellPoint(-side * 0.08, 0.54, -0.30), shellPoint(side * 0.08, 0.54, -0.30)], "#a6b7cc");
       }
 
       const [x, y] = orbit[Math.floor(time * 22) % samples];
