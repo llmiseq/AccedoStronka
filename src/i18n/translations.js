@@ -88,7 +88,7 @@ export const translations = {
       items: [
         {
           name: "ZS6 im. Króla Jana III Sobieskiego",
-          desc: "Szkoła średnia zawodowa, środowisko testowe i organizacyjne projektu.",
+          desc: "Technikum nr 4 w Zespole Szkół nr 6, zaplecze organizacyjne projektu.",
           location: "Jastrzębie Zdrój, Polska",
           url: "https://zs6sobieski.pl",
         },
@@ -200,7 +200,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 König Johann III. Sobieski",
-        desc: "Berufliche Sekundarschule, Test- und Organisationsumgebung des Projekts.",
+        desc: "Technikum Nr. 4 im Schulkomplex Nr. 6, organisatorische Basis des Projekts.",
         location: "Jastrzębie Zdrój, Polen",
         url: "https://zs6sobieski.pl",
       },
@@ -317,7 +317,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 الملك يان الثالث سوبيسكي",
-        desc: "مدرسة ثانوية مهنية: بيئة اختبار وتنظيم للمشروع.",
+        desc: "المدرسة التقنية الثانوية رقم 4 التابعة لمجمع المدارس رقم 6، والقاعدة التنظيمية للمشروع.",
         location: "Jastrzębie Zdrój، بولندا",
         url: "https://zs6sobieski.pl",
       },
@@ -430,7 +430,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 ヤン3世ソビエスキ学校",
-        desc: "職業高校、プロジェクトのテストおよび運営環境。",
+        desc: "第6学校複合体に属する第4技術高等学校。プロジェクトの運営拠点。",
         location: "Jastrzębie Zdrój、ポーランド",
         url: "https://zs6sobieski.pl",
       },
@@ -542,7 +542,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 Roi Jean III Sobieski",
-        desc: "Lycée professionnel, environnement de test et d’organisation du projet.",
+        desc: "École secondaire technique n° 4, au sein du complexe scolaire n° 6 et base organisationnelle du projet.",
         location: "Jastrzębie Zdrój, Pologne",
         url: "https://zs6sobieski.pl",
       },
@@ -654,7 +654,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 国王约翰三世索别斯基学校",
-        desc: "职业中学，项目的测试和组织环境。",
+        desc: "第6学校综合体下属第4技术中学，项目的组织基地。",
         location: "Jastrzębie Zdrój，波兰",
         url: "https://zs6sobieski.pl",
       },
@@ -766,7 +766,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 얀 3세 소비에스키 학교",
-        desc: "직업 고등학교, 프로젝트 테스트 및 운영 환경.",
+        desc: "제6학교복합체 소속 제4기술고등학교, 프로젝트의 운영 기반.",
         location: "Jastrzębie Zdrój, 폴란드",
         url: "https://zs6sobieski.pl",
       },
@@ -877,7 +877,7 @@ es: {
     items: [
       {
         name: "ZS6 Rey Juan III Sobieski",
-        desc: "Escuela secundaria profesional, entorno de pruebas y organización del proyecto.",
+        desc: "Instituto técnico de secundaria n.º 4, parte del Complejo Escolar n.º 6 y base organizativa del proyecto.",
         location: "Jastrzębie Zdrój, Polonia",
         url: "https://zs6sobieski.pl",
       },
@@ -991,7 +991,7 @@ es: {
       items: [
         {
           name: "ZS6 King John III Sobieski School Complex",
-          desc: "Vocational secondary school and testing environment.",
+          desc: "Technical Secondary School No. 4, part of School Complex No. 6 and the project’s organizational base.",
           location: "Jastrzębie Zdrój, Poland",
           url: "https://zs6sobieski.pl",
         },

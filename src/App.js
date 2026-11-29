@@ -237,7 +237,9 @@ export default function App() {
                 <div className="institution-cards">
                 {project.institutions.items.map((institution, index) => (
                   <a className={`institution-card${index === 0 ? " institution-card-featured" : ""}`} href={institution.url} key={institution.url} data-reveal>
-                    <img src={assets + ["sobieski.png", "us_logo.png"][index]} alt="" loading="lazy" />
+                    <span className="institution-card-logo">
+                      <img src={assets + ["sobieski.png", "us_logo.png"][index]} alt="" loading="lazy" />
+                    </span>
                     <span className="institution-card-copy">
                       <strong>{text.institutions?.[index] || institution.name}</strong>
                       <span>{institution.desc}</span>
@@ -297,9 +299,9 @@ export default function App() {
             </address>
             <details className="school-records">
               <summary>Adres, telefony i dane urzędowe</summary>
-              <p>ul. Harcerska 12, 44-335 Jastrzębie-Zdrój</p>
+              <p><strong>Adres:</strong> ul. Harcerska 12, 44-335 Jastrzębie-Zdrój</p>
               {school.phones.map(phone => (
-                <p key={phone.value}>{phone.label} <a href={`tel:${phone.value}`}><bdi>{phone.display}</bdi></a></p>
+                <p key={phone.value}><strong>{phone.label}:</strong> <a href={`tel:${phone.value}`}><bdi>{phone.display}</bdi></a></p>
               ))}
               <dl>
                 {school.records.map(([label, value]) => (
