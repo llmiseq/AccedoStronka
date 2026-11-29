@@ -462,10 +462,6 @@ html { scroll-padding-top: var(--header-offset, 84px); }
   border-inline-start-color: #a9c7ff;
   background: #202f4a;
 }
-.scenario-progress { position: absolute; z-index: 2; inset-inline-start: 14px; inset-block: 88px; width: 2px; pointer-events: none; }
-.scenario-progress-track, .scenario-progress-fill { position: absolute; inset-inline: 0; inset-block-start: 0; width: 2px; border-radius: 2px; }
-.scenario-progress-track { height: 100%; background: #5b83c2; box-shadow: 0 0 9px #75a3f055; }
-.scenario-progress-fill { height: 100%; background: #b5ceff; transform: scaleY(var(--scenario-progress, .33)); transform-origin: top; transition: transform 600ms cubic-bezier(.2,.72,.22,1); box-shadow: 0 0 13px #9bbdff99; }
 .scenario-grid article::before { content: attr(data-step-index); position: absolute; inset-inline-start: -47px; inset-block-start: 50%; z-index: 3; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #6e85aa; border-radius: 50%; background: #243653; color: #e3ecfb; font-size: .7rem; font-weight: 800; letter-spacing: .02em; transform: translateY(-50%); transition: background-color 280ms, color 280ms, border-color 280ms, scale 280ms; }
 .scenario-grid article.is-current::before { border-color: #d4e2ff; background: #c5d8ff; color: #14243b; scale: 1.08; }
 
@@ -689,7 +685,6 @@ html { scroll-padding-top: var(--header-offset, 84px); }
   .sponsor-inner { gap: 14px; }
   .sponsor-heading { max-width: 52ch; }
   .scenario-grid { padding-inline-start: 41px; gap: 13px; }
-  .scenario-progress { inset-inline-start: 12px; inset-block: 76px; }
   .scenario-grid article::before { inset-inline-start: -41px; width: 27px; height: 27px; }
   .technology-backdrop { opacity: .12; }
   .accessibility-widget { inset-inline-end: 13px; inset-block-end: 13px; }
@@ -705,6 +700,5 @@ html { scroll-padding-top: var(--header-offset, 84px); }
   .scenario-layout { gap: 22px; }
   .scenario-grid { padding-inline-start: 35px; }
   .scenario-grid article::before { inset-inline-start: -35px; width: 24px; height: 24px; font-size: .64rem; }
-  .scenario-progress { inset-inline-start: 10px; inset-block: 70px; }
   .sponsor-inner { padding: 21px 17px; }
 }

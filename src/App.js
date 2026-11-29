@@ -171,10 +171,6 @@ export default function App() {
               <p>{experience.intro}</p>
             </div>
             <div className="scenario-grid" style={{ "--scenario-count": experience.topics.length }}>
-              <div className="scenario-progress" role="progressbar" aria-label={experience.progressLabel} aria-valuemin="1" aria-valuemax={experience.topics.length} aria-valuenow="1" aria-valuetext={experience.topics[0]?.title}>
-                <span className="scenario-progress-track" />
-                <span className="scenario-progress-fill" />
-              </div>
               {experience.topics.map(({ title, description }, index) => (
                 <article key={title} data-scroll-step data-step-index={String(index + 1).padStart(2, "0")} data-reveal data-scroll-motion>
                   <h3>{title}</h3>
