@@ -190,9 +190,8 @@ p { line-height: 1.65; }
 .institution-card { min-height: 94px; display: flex; align-items: center; gap: 16px; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: #172033; transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
 .institution-card:hover { border-color: #718bb9; background: #1d2a40; transform: translateY(-2px); }
 .institution-card-featured { background: #1c2a41; }
-.institution-card-logo { width: 68px; height: 68px; flex: 0 0 68px; display: grid; place-items: center; overflow: hidden; }
+.institution-card-logo { width: 88px; height: 88px; flex: 0 0 88px; display: grid; place-items: center; }
 .institution-card-logo img { width: 100%; height: 100%; object-fit: contain; }
-.institution-card-logo .institution-logo-school { clip-path: inset(0 0 12.5%); }
 .institution-card-logo .institution-logo-university { filter: brightness(0) invert(1); }
 .institution-card-copy { min-width: 0; flex: 1; display: grid; gap: 4px; }
 .institution-card-copy strong { font-size: .98rem; }
@@ -655,7 +654,8 @@ html { scroll-padding-top: var(--header-offset, 84px); }
 .file-copy strong { font-size: .84rem; }
 .file-copy small { color: var(--muted); font-size: .72rem; }
 .download-action { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: .75rem; font-weight: 650; white-space: nowrap; }
-.privacy-note { padding-block: 14px; border-top: 1px solid #40506a; color: var(--muted); font-size: .82rem; }
+.privacy-note { padding-block: 0; color: var(--muted); font-size: .82rem; }
+.privacy-note details { border-top: 1px solid #40506a; padding-block: 14px; }
 .privacy-note summary { width: fit-content; cursor: pointer; }
 .privacy-note p { max-width: 84ch; margin-top: 9px; font-size: .8rem; }
 
