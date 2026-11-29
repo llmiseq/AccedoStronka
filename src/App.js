@@ -153,9 +153,13 @@ export default function App() {
               <h2>{experience.title}</h2>
               <p>{experience.intro}</p>
             </div>
-            <div className="scenario-grid">
-              {experience.topics.map(({ title, description }) => (
-                <article key={title} data-scroll-step data-reveal data-scroll-motion>
+            <div className="scenario-grid" style={{ "--scenario-count": experience.topics.length }}>
+              <div className="scenario-progress" role="progressbar" aria-label={experience.progressLabel} aria-valuemin="1" aria-valuemax={experience.topics.length} aria-valuenow="1" aria-valuetext={experience.topics[0]?.title}>
+                <span className="scenario-progress-track" />
+                <span className="scenario-progress-fill" />
+              </div>
+              {experience.topics.map(({ title, description }, index) => (
+                <article key={title} data-scroll-step data-step-index={String(index + 1).padStart(2, "0")} data-reveal data-scroll-motion>
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </article>
@@ -165,6 +169,15 @@ export default function App() {
         </section>
 
         <section id="technology" className="section technology-section">
+          <svg className="technology-backdrop" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1">
+              <path d="M600 200 0 620M600 200 120 620M600 200 240 620M600 200 360 620M600 200 480 620M600 200 600 620M600 200 720 620M600 200 840 620M600 200 960 620M600 200 1080 620M600 200 1200 620" />
+              <path d="M0 270H1200M0 330H1200M0 405H1200M0 500H1200M0 610H1200" />
+              <ellipse cx="600" cy="235" rx="420" ry="150" />
+              <ellipse cx="600" cy="235" rx="300" ry="106" />
+            </g>
+            <g fill="currentColor"><circle cx="600" cy="200" r="4"/><circle cx="900" cy="240" r="3"/><circle cx="380" cy="180" r="3"/></g>
+          </svg>
           <div className="wrap">
             <h2 data-reveal>{labels.tech}</h2>
             <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 technology-grid">
@@ -249,17 +262,21 @@ export default function App() {
         <section id="sponsors" className="sponsor-strip">
           <div className="wrap sponsor-inner">
             <div className="sponsor-heading">
+              <p className="sponsor-eyebrow">{text.sponsorKicker}</p>
               <h2>{text.sponsors}</h2>
               <p>{text.sponsorLead}</p>
+              <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship}</a>
             </div>
-            <ul className="sponsor-logos" aria-label={text.sponsors}>
-              {sponsors.map(({ name, url, logo }) => (
-                <li className={logo ? "sponsor-logo" : "sponsor-placeholder"} key={name}>
-                  {logo ? <a href={url}><img src={assets + logo} alt={name} loading="lazy" /></a> : <span>{name}</span>}
-                </li>
-              ))}
-            </ul>
-            <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship} <Arrow /></a>
+            <div className="sponsor-showcase">
+              <p className="sponsor-preview-label">{text.sponsorPreview}</p>
+              <ul className="sponsor-logos" aria-label={text.sponsors}>
+                {sponsors.map(({ name, url, logo }) => (
+                  <li className={logo ? "sponsor-logo" : "sponsor-placeholder"} key={name}>
+                    {logo ? <a href={url}><img src={assets + logo} alt={name} loading="lazy" /></a> : <><span className="sponsor-placeholder-name">{name}</span><span className="sponsor-placeholder-label">{text.sponsorPreview}</span></>}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

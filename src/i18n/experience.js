@@ -98,8 +98,13 @@ const copy = {
 
 export default function experienceFor(lang) {
   const [title, intro, sensory, sensoryCopy, emergency, emergencyCopy, debrief, debriefCopy, enlarge, close, previous, next] = copy[lang];
+  const progressLabel = {
+    pl: "Postęp scenariusza", en: "Scenario progress", de: "Szenariofortschritt", fr: "Progression du scénario",
+    es: "Progreso del escenario", "zh-Hans": "场景进度", "zh-Hant": "情境進度", ko: "시나리오 진행",
+    ja: "シナリオの進行状況", ar: "تقدم السيناريو", th: "ความคืบหน้าของสถานการณ์", ru: "Ход сценария",
+  }[lang] || "Scenario progress";
   return {
-    title, intro, enlarge, close, previous, next,
+    title, intro, enlarge, close, previous, next, progressLabel,
     topics: [
       { title: sensory, description: sensoryCopy },
       { title: emergency, description: emergencyCopy },

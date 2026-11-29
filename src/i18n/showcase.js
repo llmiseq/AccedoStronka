@@ -8,7 +8,7 @@ const messages = {
     description: "Tworzymy prototyp szkolenia VR, w którym można przećwiczyć reakcję na trudną sytuację w klasie. Jednym z planowanych scenariuszy jest przeciążenie sensoryczne ucznia w spektrum autyzmu.",
     steps: ["Rozpoznaj potrzeby ucznia", "Wybierz sposób reakcji", "Omów decyzję i spróbuj ponownie"],
     support: "Opiekunowie projektu", partners: "Instytucje współpracujące",
-    sponsorship: "Porozmawiaj o partnerstwie", sponsorLead: "Wspieraj rozwój Accedo i przygotowanie nauczycieli do edukacji włączającej.", invitation: "Porozmawiajmy o Accedo.",
+    sponsorship: "Porozmawiaj o partnerstwie", sponsorLead: "Wspieraj rozwój Accedo i przygotowanie nauczycieli do edukacji włączającej.", sponsorKicker: "PARTNERZY, KTÓRZY ZMIENIAJĄ EDUKACJĘ", sponsorPreview: "Podgląd miejsca na logo partnera", invitation: "Porozmawiajmy o Accedo.",
   },
   en: {
     title: "Every student belongs in the classroom.",
@@ -19,7 +19,7 @@ const messages = {
     description: "We are building a VR training prototype where educators can practise responding to challenging classroom situations. One planned scenario focuses on sensory overload in an autistic student.",
     steps: ["Recognise the student's needs", "Choose how to respond", "Discuss the decision and try again"],
     support: "Project mentors", partners: "Partner institutions",
-    sponsorship: "Become a project partner", sponsorLead: "Support Accedo and help educators prepare for inclusive classrooms.", invitation: "Let's talk about Accedo.",
+    sponsorship: "Become a project partner", sponsorLead: "Support Accedo and help educators prepare for inclusive classrooms.", sponsorKicker: "PARTNERS ADVANCING INCLUSIVE EDUCATION", sponsorPreview: "Partner logo preview", invitation: "Let's talk about Accedo.",
   },
   de: {
     title: "Alle gehören zur Klassengemeinschaft.",
@@ -30,7 +30,7 @@ const messages = {
     description: "Wir entwickeln einen VR-Trainingsprototyp, mit dem Lehrkräfte den Umgang mit schwierigen Situationen im Klassenzimmer üben können. Ein geplantes Szenario behandelt Reizüberflutung bei einem autistischen Kind.",
     steps: ["Bedürfnisse erkennen", "Eine Reaktion wählen", "Die Entscheidung besprechen und erneut üben"],
     support: "Projektbetreuung", partners: "Partnerinstitutionen",
-    sponsorship: "Projektpartnerschaft", sponsorLead: "Unterstützen Sie Accedo und die Vorbereitung auf inklusiven Unterricht.", invitation: "Sprechen wir über Accedo.",
+    sponsorship: "Projektpartnerschaft", sponsorLead: "Unterstützen Sie Accedo und die Vorbereitung auf inklusiven Unterricht.", sponsorKicker: "PARTNER FÜR INKLUSIVE BILDUNG", sponsorPreview: "Vorschau eines Partnerlogos", invitation: "Sprechen wir über Accedo.",
   },
   fr: {
     title: "Chaque élève a sa place en classe.",
@@ -41,7 +41,7 @@ const messages = {
     description: "Nous développons un prototype de formation en réalité virtuelle pour s’entraîner à réagir à des situations difficiles en classe. Un scénario prévu porte sur la surcharge sensorielle d’un élève autiste.",
     steps: ["Identifier les besoins de l’élève", "Choisir une réaction", "Discuter de sa décision et réessayer"],
     support: "Encadrement du projet", partners: "Établissements partenaires",
-    sponsorship: "Devenir partenaire", sponsorLead: "Soutenez Accedo et la préparation des enseignants à l’éducation inclusive.", invitation: "Parlons d’Accedo.",
+    sponsorship: "Devenir partenaire", sponsorLead: "Soutenez Accedo et la préparation des enseignants à l’éducation inclusive.", sponsorKicker: "PARTENAIRES DE L’ÉDUCATION INCLUSIVE", sponsorPreview: "Aperçu du logo partenaire", invitation: "Parlons d’Accedo.",
   },
   es: {
     title: "Cada estudiante tiene un lugar en el aula.",
@@ -52,7 +52,7 @@ const messages = {
     description: "Estamos desarrollando un prototipo de formación en realidad virtual para practicar cómo responder a situaciones difíciles en el aula. Uno de los escenarios previstos aborda la sobrecarga sensorial de un estudiante autista.",
     steps: ["Identificar las necesidades del estudiante", "Elegir cómo responder", "Comentar la decisión y volver a intentarlo"],
     support: "Mentores del proyecto", partners: "Instituciones colaboradoras",
-    sponsorship: "Colabora con el proyecto", sponsorLead: "Apoya Accedo y la preparación docente para una educación inclusiva.", invitation: "Hablemos de Accedo.",
+    sponsorship: "Colabora con el proyecto", sponsorLead: "Apoya Accedo y la preparación docente para una educación inclusiva.", sponsorKicker: "ALIADOS POR LA EDUCACIÓN INCLUSIVA", sponsorPreview: "Vista previa del logotipo", invitation: "Hablemos de Accedo.",
   },
   "zh-Hans": {
     title: "每个学生都是班级的一员。",
@@ -63,7 +63,7 @@ const messages = {
     description: "我们正在开发虚拟现实培训原型，帮助教师练习应对课堂中的困难情境。计划中的一个情境涉及自闭症学生的感官过载。",
     steps: ["识别学生的需求", "选择应对方式", "讨论决定并再次尝试"],
     support: "项目指导老师", partners: "合作机构",
-    sponsorship: "成为项目伙伴", sponsorLead: "支持 Accedo，帮助教师做好融合教育的准备。", invitation: "欢迎与我们交流 Accedo 项目。",
+    sponsorship: "成为项目伙伴", sponsorLead: "支持 Accedo，帮助教师做好融合教育的准备。", sponsorKicker: "携手推动融合教育", sponsorPreview: "合作伙伴标志预览", invitation: "欢迎与我们交流 Accedo 项目。",
   },
   "zh-Hant": {
     title: "每位學生都是班級的一員。",
@@ -74,7 +74,7 @@ const messages = {
     description: "我們正在開發虛擬實境訓練原型，協助教師練習處理課堂上的困難情境。其中一個規劃中的情境是自閉症學生出現感官負荷過重時的應對方式。",
     steps: ["辨識學生的需求", "選擇應對方式", "討論決定並再次嘗試"],
     support: "專案指導教師", partners: "合作機構",
-    sponsorship: "成為專案夥伴", sponsorLead: "支持 Accedo，協助教師為融合教育做好準備。", invitation: "歡迎與我們交流 Accedo 專案。",
+    sponsorship: "成為專案夥伴", sponsorLead: "支持 Accedo，協助教師為融合教育做好準備。", sponsorKicker: "攜手推動融合教育", sponsorPreview: "合作夥伴標誌預覽", invitation: "歡迎與我們交流 Accedo 專案。",
     roles: ["校方專案指導", "技術與導入指導", "教育與教學情境顧問"],
     institutions: ["揚三世・索別斯基第六學校", "西里西亞大學"],
   },
@@ -87,7 +87,7 @@ const messages = {
     description: "교실에서 마주칠 수 있는 어려운 상황에 대응하는 연습을 위해 VR 훈련 프로토타입을 개발하고 있습니다. 계획 중인 시나리오에는 자폐 학생이 겪는 감각 과부하 상황이 포함됩니다.",
     steps: ["학생에게 필요한 지원 파악하기", "대응 방법 선택하기", "선택을 논의하고 다시 시도하기"],
     support: "프로젝트 지도진", partners: "협력 기관",
-    sponsorship: "프로젝트 파트너 되기", sponsorLead: "Accedo와 포용적 교육을 위한 교사 준비를 지원해 주세요.", invitation: "Accedo에 대해 이야기해요.",
+    sponsorship: "프로젝트 파트너 되기", sponsorLead: "Accedo와 포용적 교육을 위한 교사 준비를 지원해 주세요.", sponsorKicker: "포용적 교육을 함께 만드는 파트너", sponsorPreview: "파트너 로고 미리보기", invitation: "Accedo에 대해 이야기해요.",
   },
   ja: {
     title: "一人ひとりがクラスの一員です。",
@@ -98,7 +98,7 @@ const messages = {
     description: "教室で起こる難しい場面への対応を練習できるVR研修の試作版を開発しています。自閉スペクトラム症のある児童・生徒が感覚過負荷を経験する場面も想定しています。",
     steps: ["児童・生徒のニーズを把握する", "対応を選ぶ", "判断を話し合い、もう一度試す"],
     support: "プロジェクト指導者", partners: "協力機関",
-    sponsorship: "プロジェクトパートナーになる", sponsorLead: "Accedoとインクルーシブ教育に向けた教員の準備を支援してください。", invitation: "Accedoについてお話ししませんか。",
+    sponsorship: "プロジェクトパートナーになる", sponsorLead: "Accedoとインクルーシブ教育に向けた教員の準備を支援してください。", sponsorKicker: "インクルーシブ教育を支えるパートナー", sponsorPreview: "パートナーロゴのプレビュー", invitation: "Accedoについてお話ししませんか。",
   },
   ar: {
     title: "لكل طالب مكان في الصف.",
@@ -109,7 +109,7 @@ const messages = {
     description: "نعمل على تطوير نموذج أولي للتدريب بالواقع الافتراضي يتيح للمعلمين التدرّب على التعامل مع المواقف الصعبة في الصف. ويتناول أحد السيناريوهات المخططة فرط التحفيز الحسي لدى طالب من طيف التوحد.",
     steps: ["تعرّف على احتياجات الطالب", "اختر طريقة الاستجابة", "ناقش القرار وجرّب مرة أخرى"],
     support: "مشرفو المشروع", partners: "المؤسسات الشريكة",
-    sponsorship: "كن شريكاً للمشروع", sponsorLead: "ادعم Accedo واستعداد المعلمين للتعليم الشامل.", invitation: "لنتحدث عن Accedo.",
+    sponsorship: "كن شريكاً للمشروع", sponsorLead: "ادعم Accedo واستعداد المعلمين للتعليم الشامل.", sponsorKicker: "شركاء يدعمون التعليم الدامج", sponsorPreview: "معاينة شعار الشريك", invitation: "لنتحدث عن Accedo.",
   },
   th: {
     title: "นักเรียนทุกคนเป็นส่วนหนึ่งของห้องเรียน",
@@ -120,7 +120,7 @@ const messages = {
     description: "เรากำลังพัฒนาต้นแบบการฝึกด้วยความจริงเสมือน เพื่อให้ครูได้ฝึกรับมือกับสถานการณ์ยากในห้องเรียน หนึ่งในสถานการณ์ที่วางแผนไว้คือภาวะรับสิ่งเร้าทางประสาทสัมผัสมากเกินไปในนักเรียนออทิสติก",
     steps: ["ทำความเข้าใจความต้องการของนักเรียน", "เลือกวิธีตอบสนอง", "พูดคุยถึงการตัดสินใจและลองอีกครั้ง"],
     support: "ที่ปรึกษาโครงการ", partners: "สถาบันพันธมิตร",
-    sponsorship: "ร่วมเป็นพันธมิตรโครงการ", sponsorLead: "สนับสนุน Accedo และการเตรียมครูสำหรับการศึกษาแบบเรียนรวม", invitation: "มาคุยกันเรื่อง Accedo",
+    sponsorship: "ร่วมเป็นพันธมิตรโครงการ", sponsorLead: "สนับสนุน Accedo และการเตรียมครูสำหรับการศึกษาแบบเรียนรวม", sponsorKicker: "พันธมิตรเพื่อการศึกษาแบบเรียนรวม", sponsorPreview: "ตัวอย่างตำแหน่งโลโก้พันธมิตร", invitation: "มาคุยกันเรื่อง Accedo",
     roles: ["ครูที่ปรึกษาโครงการ", "ที่ปรึกษาด้านเทคโนโลยี", "ที่ปรึกษาด้านการศึกษา"],
     institutions: ["กลุ่มโรงเรียนหมายเลข 6 ยานที่ 3 โซเบียสกี", "มหาวิทยาลัยไซลีเซีย"],
   },
@@ -133,7 +133,7 @@ const messages = {
     description: "Мы разрабатываем прототип обучения в виртуальной реальности, где педагоги могут отрабатывать действия в сложных школьных ситуациях. Один из запланированных сценариев посвящён сенсорной перегрузке у ученика с аутизмом.",
     steps: ["Понять потребности ученика", "Выбрать, как реагировать", "Обсудить решение и попробовать снова"],
     support: "Наставники проекта", partners: "Организации-партнёры",
-    sponsorship: "Стать партнёром проекта", sponsorLead: "Поддержите Accedo и подготовку педагогов к инклюзивному образованию.", invitation: "Давайте поговорим об Accedo.",
+    sponsorship: "Стать партнёром проекта", sponsorLead: "Поддержите Accedo и подготовку педагогов к инклюзивному образованию.", sponsorKicker: "ПАРТНЁРЫ ИНКЛЮЗИВНОГО ОБРАЗОВАНИЯ", sponsorPreview: "Предпросмотр места для логотипа", invitation: "Давайте поговорим об Accedo.",
     roles: ["Школьный руководитель проекта", "Наставник по технологиям и внедрению", "Консультант по педагогике"],
     institutions: ["Школьный комплекс № 6 имени Яна III Собеского", "Силезский университет"],
   },

@@ -52,11 +52,21 @@ export default function PageEffects({ language, paused }) {
 
     document.querySelectorAll("[data-reveal]").forEach(element => reveal?.observe(element));
     const activeChapter = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-      const current = entries.find(entry => entry.isIntersecting);
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      const current = chapters
+        .map(target => ({ target, distance: Math.abs(target.getBoundingClientRect().top + target.offsetHeight / 2 - window.innerHeight / 2) }))
+        .sort((first, second) => first.distance - second.distance)[0];
       if (!current) return;
       lastStep?.classList.remove("is-current");
       lastStep = current.target;
       lastStep.classList.add("is-current");
+      const activeIndex = chapters.indexOf(lastStep);
+      const progress = story.querySelector(".scenario-progress");
+      if (progress && activeIndex >= 0) {
+        progress.setAttribute("aria-valuenow", String(activeIndex + 1));
+        progress.setAttribute("aria-valuetext", lastStep.querySelector("h3")?.textContent || "");
+        progress.style.setProperty("--scenario-progress", String((activeIndex + 1) / chapters.length));
+      }
     }, { rootMargin: "-45% 0px -45% 0px" }) : null;
     chapters.forEach(chapter => activeChapter?.observe(chapter));
     const resize = "ResizeObserver" in window ? new ResizeObserver(updateLayout) : null;
@@ -76,6 +86,7 @@ export default function PageEffects({ language, paused }) {
       window.removeEventListener("resize", updateLayout);
       motion.removeEventListener("change", scheduleUpdate);
       lastStep?.classList.remove("is-current");
+      story?.querySelector(".scenario-progress")?.style.removeProperty("--scenario-progress");
       root.style.removeProperty("--header-offset");
       hero?.style.removeProperty("--hero-drift");
       hero?.style.removeProperty("--hero-scale");
