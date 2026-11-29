@@ -238,7 +238,7 @@ export default function App() {
                 {project.institutions.items.map((institution, index) => (
                   <a className={`institution-card${index === 0 ? " institution-card-featured" : ""}`} href={institution.url} key={institution.url} data-reveal>
                     <span className="institution-card-logo">
-                      <img src={assets + ["sobieski.png", "us_logo.png"][index]} alt="" loading="lazy" />
+                      <img className={index === 0 ? "institution-logo-school" : "institution-logo-university"} src={assets + ["sobieski.png", "us_logo.png"][index]} alt="" loading="lazy" />
                     </span>
                     <span className="institution-card-copy">
                       <strong>{text.institutions?.[index] || institution.name}</strong>

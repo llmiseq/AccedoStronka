@@ -186,12 +186,14 @@ p { line-height: 1.65; }
 .support-grid h3 { margin-bottom: 10px; font-size: 1.25rem; }
 .support-row { display: block; padding-block: 9px; border-top: 1px solid var(--line); }
 .support-row p { font-size: 0.88rem; color: var(--muted); }
-.institution-cards { display: grid; gap: 10px; }
+.institution-cards { display: grid; grid-auto-rows: 1fr; gap: 10px; }
 .institution-card { min-height: 94px; display: flex; align-items: center; gap: 16px; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: #172033; transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
 .institution-card:hover { border-color: #718bb9; background: #1d2a40; transform: translateY(-2px); }
 .institution-card-featured { background: #1c2a41; }
-.institution-card-logo { width: 68px; height: 68px; flex: 0 0 68px; display: grid; place-items: center; }
+.institution-card-logo { width: 68px; height: 68px; flex: 0 0 68px; display: grid; place-items: center; overflow: hidden; }
 .institution-card-logo img { width: 100%; height: 100%; object-fit: contain; }
+.institution-card-logo .institution-logo-school { clip-path: inset(0 0 12.5%); }
+.institution-card-logo .institution-logo-university { filter: brightness(0) invert(1); }
 .institution-card-copy { min-width: 0; flex: 1; display: grid; gap: 4px; }
 .institution-card-copy strong { font-size: .98rem; }
 .institution-card-copy > span { color: var(--muted); font-size: .81rem; line-height: 1.45; }
