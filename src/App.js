@@ -40,6 +40,16 @@ const videoTitles = {
 };
 const languageStorageKey = "accedo-language";
 const translationKeys = { ja: "jp", "zh-Hans": "zh" };
+const socialProfiles = {
+  "Jakub Michalik": [
+    { network: "LinkedIn", url: "https://www.linkedin.com/in/jakub-michalik-07b7513a0/" },
+    { network: "GitHub", url: "https://github.com/llmiseq" },
+  ],
+  "Kryspin Wilczyński": [
+    { network: "LinkedIn", url: "https://www.linkedin.com/in/kryspin-wilczy%C5%84ski-a1004639a/" },
+    { network: "GitHub", url: "https://github.com/Bokisii" },
+  ],
+};
 
 function deviceLanguage() {
   return detectLanguage([...(navigator.languages || []), navigator.language || ""]);
@@ -56,6 +66,25 @@ function savedLanguage() {
 
 function Arrow({ down = false }) {
   return <span aria-hidden="true" dir="ltr">{down ? "↓" : "↗"}</span>;
+}
+
+function TeamSocials({ member }) {
+  const profiles = socialProfiles[member.name];
+  if (!profiles) return null;
+
+  return (
+    <div className="team-socials" aria-label={`${member.name} profile links`}>
+      {profiles.map(({ network, url }) => (
+        <a href={url} key={network} target="_blank" rel="noreferrer" aria-label={`${member.name} on ${network}`}>
+          {network === "LinkedIn" ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v5.9h-3.7v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2v-11Z" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .4.4.8 1 .8 2v3.4c0 .3.2.7.8.6A11.3 11.3 0 0 0 12 .8Z" /></svg>
+          )}
+        </a>
+      ))}
+    </div>
+  );
 }
 
 export default function App() {
@@ -209,16 +238,7 @@ export default function App() {
                   <a className="team-email" href={`mailto:${member.email}`}>
                     <strong>{member.name}</strong><span><bdi>{member.email}</bdi><Arrow /></span>
                   </a>
-                  {member.name === "Jakub Michalik" && (
-                    <div className="team-socials" aria-label="Profile links">
-                      <a href="https://www.linkedin.com/in/jakub-michalik-07b7513a0/" target="_blank" rel="noreferrer" aria-label="Jakub Michalik on LinkedIn">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.1a3.8 3.8 0 0 1 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v5.9h-3.7v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2v-11Z" /></svg>
-                      </a>
-                      <a href="https://github.com/llmiseq" target="_blank" rel="noreferrer" aria-label="Jakub Michalik on GitHub">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .4.4.8 1 .8 2v3.4c0 .3.2.7.8.6A11.3 11.3 0 0 0 12 .8Z" /></svg>
-                      </a>
-                    </div>
-                  )}
+                  <TeamSocials member={member} />
                 </li>
               ))}
             </ul>
