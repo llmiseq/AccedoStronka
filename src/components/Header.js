@@ -1,7 +1,7 @@
 const languageNames = {
-  pl: "🇵🇱 Polski", en: "🇬🇧 English", de: "🇩🇪 Deutsch", fr: "🇫🇷 Français", es: "🇪🇸 Español",
-  "zh-Hans": "🇨🇳 简体中文", "zh-Hant": "🇹🇼 繁體中文", ko: "🇰🇷 한국어", ja: "🇯🇵 日本語",
-  ar: "🇸🇦 العربية", th: "🇹🇭 ไทย", ru: "🇷🇺 Русский",
+  pl: "Polski", en: "English", de: "Deutsch", fr: "Français", es: "Español",
+  "zh-Hans": "简体中文", "zh-Hant": "繁體中文", ko: "한국어", ja: "日本語",
+  ar: "العربية", th: "ไทย", ru: "Русский",
 };
 
 export function Brand() {
