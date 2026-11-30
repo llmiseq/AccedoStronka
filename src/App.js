@@ -102,7 +102,7 @@ export default function App() {
       <main className={paused ? "site-main motion-paused" : "site-main"}>
         <section id="hero" className="hero">
           <div className="hero-space" aria-hidden="true">
-            <span className="space-word">SPACE</span>
+            <span className="space-word">ACCEDO</span>
             <svg className="space-stars" viewBox="0 0 1000 500" preserveAspectRatio="none">
               <g fill="currentColor">
                 <circle cx="85" cy="68" r="1.4"/><circle cx="190" cy="145" r="1"/><circle cx="314" cy="54" r="1.2"/>
