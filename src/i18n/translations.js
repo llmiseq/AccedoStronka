@@ -88,7 +88,7 @@ export const translations = {
       items: [
         {
           name: "ZS6 im. Króla Jana III Sobieskiego",
-          desc: "Technikum nr 4 w Zespole Szkół nr 6, zaplecze organizacyjne projektu.",
+          desc: "Placówka macierzysta projektu Accedo. Technikum nr 4 w Zespole Szkół nr 6.",
           location: "Jastrzębie Zdrój, Polska",
           url: "https://zs6sobieski.pl",
         },
@@ -200,7 +200,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 König Johann III. Sobieski",
-        desc: "Technikum Nr. 4 im Schulkomplex Nr. 6, organisatorische Basis des Projekts.",
+        desc: "Stammschule des Projekts Accedo. Technikum Nr. 4 im Schulkomplex Nr. 6.",
         location: "Jastrzębie Zdrój, Polen",
         url: "https://zs6sobieski.pl",
       },
@@ -317,7 +317,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 الملك يان الثالث سوبيسكي",
-        desc: "المدرسة التقنية الثانوية رقم 4 التابعة لمجمع المدارس رقم 6، والقاعدة التنظيمية للمشروع.",
+        desc: "المدرسة الأم لمشروع Accedo. المدرسة التقنية الثانوية رقم 4 ضمن مجمع المدارس رقم 6.",
         location: "Jastrzębie Zdrój، بولندا",
         url: "https://zs6sobieski.pl",
       },
@@ -430,7 +430,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 ヤン3世ソビエスキ学校",
-        desc: "第6学校複合体に属する第4技術高等学校。プロジェクトの運営拠点。",
+        desc: "Accedo プロジェクトの母体校。第6学校複合体に属する第4技術高等学校。",
         location: "Jastrzębie Zdrój、ポーランド",
         url: "https://zs6sobieski.pl",
       },
@@ -542,7 +542,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 Roi Jean III Sobieski",
-        desc: "École secondaire technique n° 4, au sein du complexe scolaire n° 6 et base organisationnelle du projet.",
+        desc: "Établissement d’origine du projet Accedo. École secondaire technique n° 4 au sein du complexe scolaire n° 6.",
         location: "Jastrzębie Zdrój, Pologne",
         url: "https://zs6sobieski.pl",
       },
@@ -654,7 +654,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 国王约翰三世索别斯基学校",
-        desc: "第6学校综合体下属第4技术中学，项目的组织基地。",
+        desc: "Accedo 项目的所属母校。第6学校综合体下属第4技术中学。",
         location: "Jastrzębie Zdrój，波兰",
         url: "https://zs6sobieski.pl",
       },
@@ -766,7 +766,7 @@ export const translations = {
     items: [
       {
         name: "ZS6 얀 3세 소비에스키 학교",
-        desc: "제6학교복합체 소속 제4기술고등학교, 프로젝트의 운영 기반.",
+        desc: "Accedo 프로젝트의 모교 기관. 제6학교복합체 소속 제4기술고등학교.",
         location: "Jastrzębie Zdrój, 폴란드",
         url: "https://zs6sobieski.pl",
       },
@@ -877,7 +877,7 @@ es: {
     items: [
       {
         name: "ZS6 Rey Juan III Sobieski",
-        desc: "Instituto técnico de secundaria n.º 4, parte del Complejo Escolar n.º 6 y base organizativa del proyecto.",
+        desc: "Centro educativo de referencia del proyecto Accedo. Instituto técnico n.º 4 del Complejo Escolar n.º 6.",
         location: "Jastrzębie Zdrój, Polonia",
         url: "https://zs6sobieski.pl",
       },
@@ -991,7 +991,7 @@ es: {
       items: [
         {
           name: "ZS6 King John III Sobieski School Complex",
-          desc: "Technical Secondary School No. 4, part of School Complex No. 6 and the project’s organizational base.",
+          desc: "Accedo’s home institution. Technical Secondary School No. 4, part of School Complex No. 6.",
           location: "Jastrzębie Zdrój, Poland",
           url: "https://zs6sobieski.pl",
         },
