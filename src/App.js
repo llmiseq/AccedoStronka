@@ -49,6 +49,9 @@ const socialProfiles = {
     { network: "LinkedIn", url: "https://www.linkedin.com/in/kryspin-wilczy%C5%84ski-a1004639a/" },
     { network: "GitHub", url: "https://github.com/Bokisii" },
   ],
+  "Oskar Gala": [
+    { network: "GitHub", url: "https://github.com/RedDuo" },
+  ],
 };
 
 function deviceLanguage() {
