@@ -4,6 +4,7 @@ import SignalField from "./components/SignalField";
 import PageEffects from "./components/PageEffects";
 import AccessibilityWidget from "./components/AccessibilityWidget";
 import CookieNotice from "./components/CookieNotice";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
 import Documentation from "./components/Documentation";
@@ -14,6 +15,7 @@ import education from "./i18n/education";
 import modulesFor from "./i18n/modules";
 import { detailsFor } from "./i18n/details";
 import { translations } from "./i18n/translations";
+import { openConsentSettingsEvent } from "./analyticsConsent";
 
 const assets = `${process.env.PUBLIC_URL}/assets/`;
 const school = {
@@ -129,6 +131,7 @@ export default function App() {
     <>
       <PageEffects language={lang} paused={paused} />
       <AccessibilityWidget language={lang} />
+      <GoogleAnalytics />
       <CookieNotice language={lang} />
       <Header text={text} labels={labels} language={language} setLanguage={setLanguage} />
       <main className={paused ? "site-main motion-paused" : "site-main"}>
@@ -338,6 +341,7 @@ export default function App() {
           <details>
             <summary>{privacy.title}</summary>
             <p>{privacy.body}</p>
+            <button className="privacy-settings" type="button" onClick={() => window.dispatchEvent(new Event(openConsentSettingsEvent))}>{privacy.manage}</button>
           </details>
         </div>
         <div className="wrap"><p className="site-credit">{text.siteCredit} <bdi>Jakub Michalik</bdi></p></div>
