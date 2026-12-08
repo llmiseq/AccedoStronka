@@ -498,6 +498,7 @@ html { scroll-padding-top: var(--header-offset, 84px); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero .signal-panel { translate: none; scale: none; }
+  .technology-backdrop { animation: none; }
 }
 
 .education-section { border-bottom: 1px solid var(--line); }

@@ -217,6 +217,20 @@ export default function App() {
         </section>
 
         <section id="technology" className="section technology-section">
+          <svg className="technology-backdrop" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M80 300H340C390 300 390 220 450 220H650C710 220 710 340 770 340H1120" />
+              <path d="M80 318H325C385 318 405 238 460 238H640C695 238 720 358 785 358H1120" opacity=".55" />
+              <rect x="160" y="246" width="130" height="84" rx="25" />
+              <path d="M183 246 196 224H254L267 246M182 330 194 347H256L268 330" />
+              <rect x="515" y="169" width="108" height="102" rx="12" />
+              <path d="M537 198H600M537 218H590M537 238H576" />
+              <rect x="900" y="286" width="108" height="112" rx="12" />
+              <path d="M923 316H985M923 337H985M923 358H971" />
+              <circle cx="450" cy="229" r="8" /><circle cx="770" cy="349" r="8" />
+            </g>
+            <g fill="currentColor"><circle cx="80" cy="309" r="5"/><circle cx="1120" cy="349" r="5"/></g>
+          </svg>
           <div className="wrap">
             <h2 data-reveal>{labels.tech}</h2>
             <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 technology-grid">
