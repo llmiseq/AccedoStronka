@@ -1,3 +1,4 @@
+import systemFor from "./i18n/system";
 import EducationSection from "./components/EducationSection";
 import education from "./i18n/education";
 import useSlideshow from "./components/useSlideshow";
@@ -102,6 +103,7 @@ export default function App() {
   const project = translations[translationKeys[lang] || lang] || translations.pl;
   const labels = detailsFor(lang);
   const product = productFor(lang);
+  const system = systemFor(lang, product.sensor);
   const experience = experienceFor(lang);
   const mentors = [...project.supervisors.school, ...project.supervisors.academic];
   const privacy = privacyCopy[lang] || privacyCopy.en;
@@ -213,7 +215,21 @@ export default function App() {
               <figcaption>Accedo　/　{ios ? "iOS" : "Android"} · PL</figcaption>
             </figure>
           </div>
-          <div className="wrap"><p className="research">{product.sensor}</p></div>
+          <div className="wrap system-overview">
+            <div className="system-modules">
+              {system.modules.map(([label, title, description]) => (
+                <article key={label}>
+                  <span className="overline">{label}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+            <div className="system-summary">
+              <h2>{system.title}</h2>
+              <p>{system.summary}</p>
+            </div>
+          </div>
         </section>
         <PrototypeGallery assets={assets} labels={labels} experience={experience} animation={text.animation} />
 

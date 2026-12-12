@@ -5,7 +5,7 @@ const content = {
     "W katalogu na telefonie wybierz scenariusz i utwórz sesję. Jeśli gogle nie wykryją sesji, wpisz w nich pięciocyfrowy kod. Adres serwera możesz też ustawić ręcznie.",
     "W goglach obserwujesz sytuację i podejmujesz decyzje. Na osi czasu w aplikacji pojawiają się zdarzenia z ćwiczenia i postępy w realizacji celów.",
     "W historii otwórz raport i zapisz własną refleksję. Wybierz moment z osi czasu i zapytaj asystenta AI, jak Twoja decyzja ma się do materiałów szkoleniowych.",
-    "Opcjonalny moduł badawczy ESP32 zapisuje surowe sygnały z czujników. Można je omówić z prowadzącym. Do ćwiczenia wystarczą gogle i telefon."
+    "Podczas ćwiczenia ESP32 może rejestrować surowe sygnały z czujników. Prowadzący może zestawić zapis z przebiegiem sesji. Odczyty nie służą do oceny nauczyciela. Całe szkolenie można przejść bez tego modułu."
   ],
   en: [
     "Our Partners", "Choose an exercise", "Enter the VR classroom", "Review the session",
