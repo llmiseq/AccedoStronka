@@ -34,9 +34,5 @@ const prompts = {
 
 export default function productFor(lang) {
   const [partners, choose, enter, review, seizure, injury, waste, setup, live, report, sensor] = content[lang];
-  const invite = {
-    pl: "Zapraszamy szkoły i uczelnie do wspólnego pilotażu. Nauczyciele mogą wskazać sytuacje, których brakuje im w szkoleniach, a prowadzący pomóc ocenić scenariusze i raporty. Z partnerami technologicznymi chcemy sprawdzić, jak przygotować stanowiska VR do pracy z kolejnymi grupami. Napisz do nas, jaki rodzaj współpracy interesuje Twój zespół.",
-    en: "We invite schools and universities to pilot Accedo with us. Teachers can suggest situations missing from their training, and instructors can review scenarios and reports. With technology partners, we want to explore how to set up VR stations for successive groups. Tell us how your team would like to take part.",
-  }[lang];
-  return { invite, prompts: prompts[lang], partners, scenarios: [seizure, injury, waste], steps: [[choose, setup], [enter, live], [review, report]], sensor };
+  return { prompts: prompts[lang], partners, scenarios: [seizure, injury, waste], steps: [[choose, setup], [enter, live], [review, report]], sensor };
 }

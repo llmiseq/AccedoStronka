@@ -97,7 +97,7 @@ export default function App() {
   const lang = language === "auto" ? automaticLanguage : language;
   const [ios, setIos] = useState(true);
   const { current: frame, advance, toggle, playing, container } = useSlideshow(3);
-  const screens = ios ? ["ios-guide.png", "ios-assistant.jpg"] : ["sessions.png", "catalog.png"];
+  const screens = ios ? ["ios-home.png", "ios-sessions.png"] : ["sessions.png", "catalog.png"];
   const text = messages[lang];
   const project = translations[translationKeys[lang] || lang] || translations.pl;
   const labels = detailsFor(lang);
@@ -174,13 +174,15 @@ export default function App() {
           <div className="exercise-list">
             {[experience.sensory, ...product.scenarios].map((name, i) => (
               <article key={name}>
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d={[
+                <header>
+                  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d={[
                   "M3 14v4m5-9v14m5-19v24m6-20v16m5-13v10m5-7v4",
                   "M2 17h7l4-12 6 22 4-14 2 4h5",
                   "M11 28v-5l-5-1 2-6H4l4-6a10 10 0 1 1 16 11v7M15 12h8m-4-4v8",
                   "M5 9h22m-19 0 2 19h12l2-19M12 9V5h8v4m-6 5v9m4-9v9"
                 ][i]} /></svg>
-                <h3>{name}</h3>
+                  <h3>{name}</h3>
+                </header>
                 {product.prompts && <p>{product.prompts[i]}</p>}
                 {i < 2 && <img loading="lazy" src={assets + (i ? "response.png" : "class.png")} alt="" />}
               </article>
@@ -205,10 +207,10 @@ export default function App() {
               </div>
               {screens.map((file, i) => (
                 <a key={file} href={assets + file}>
-                  <img src={assets + file} alt={ios ? ["iOS · Instrukcja obsługi", "iOS · Asystent AI"][i] : "Android · " + product.steps[i ? 0 : 2][0]} loading="lazy" />
+                  <img src={assets + file} alt={ios ? ["iOS · Start", "iOS · " + text.practice][i] : "Android · " + product.steps[i ? 0 : 2][0]} loading="lazy" />
                 </a>
               ))}
-              <figcaption>Accedo　/　{ios ? "iOS · PDF v5.0" : "Android"} · PL</figcaption>
+              <figcaption>Accedo　/　{ios ? "iOS" : "Android"} · PL</figcaption>
             </figure>
           </div>
           <div className="wrap"><p className="research">{product.sensor}</p></div>
@@ -272,7 +274,6 @@ export default function App() {
 
         <section id="sponsors" className="sponsor-strip">
           <div className="wrap partner-area">
-            {product.invite && <p className="partner-invite">{product.invite}</p>}
             <h2>{product.partners}</h2>
             <div className="partner-space" aria-hidden="true" />
             <a href={`mailto:${school.email}?subject=Accedo`}>{text.sponsorship} <Arrow /></a>
