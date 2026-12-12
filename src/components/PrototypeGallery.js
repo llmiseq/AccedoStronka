@@ -1,5 +1,7 @@
 import { useRef, useState } from "react";
 
+import useSlideshow from "./useSlideshow";
+
 const frames = [
   { name: "vr-headset", src: "gallery/vr-headset.webp" },
   { name: "vr-classroom", src: "gallery/vr-classroom.webp" },
@@ -11,16 +13,18 @@ const frames = [
   { name: "film-headset", src: "accedo-film-poster.jpg" },
 ];
 
-export default function PrototypeGallery({ assets, labels, experience }) {
+export default function PrototypeGallery({ assets, labels, experience, animation }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
-  const [current, setCurrent] = useState(0);
+  const [opened, setOpened] = useState(false);
+  const { current, setCurrent, advance, playing, toggle } = useSlideshow(frames.length, opened);
   const [visited, setVisited] = useState(false);
   const frameUrl = index => `${assets}${frames[index].src}`;
-  const advance = offset => setCurrent(index => (index + offset + frames.length) % frames.length);
+
 
   function open(event, index) {
     setVisited(true);
+    setOpened(true);
     trigger.current = event.currentTarget;
     setCurrent(index);
     dialog.current.showModal();
@@ -37,7 +41,7 @@ export default function PrototypeGallery({ assets, labels, experience }) {
     <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
       <div className="wrap">
         <h2 id="gallery-title">{labels.gallery}</h2>
-        <div className="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 gallery-grid">
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 gallery-grid">
           {frames.map((frame, index) => (
             <div className="col" key={frame.name}>
               <figure data-scroll-motion>
@@ -51,9 +55,9 @@ export default function PrototypeGallery({ assets, labels, experience }) {
           ))}
         </div>
       </div>
-      <dialog className="gallery-dialog" ref={dialog} aria-labelledby="gallery-caption" onKeyDown={handleKeys} onClose={() => trigger.current?.focus()}>
+      <dialog className="gallery-dialog" ref={dialog} aria-labelledby="gallery-caption" onKeyDown={handleKeys} onClose={() => { setOpened(false); trigger.current?.focus(); }}>
         <div className="gallery-toolbar">
-          <p id="gallery-caption" aria-live="polite">{labels.captions[current]} <bdi>{current + 1} / {frames.length}</bdi></p>
+          <p id="gallery-caption" aria-live={playing ? "off" : "polite"}>{labels.captions[current]} <bdi>{current + 1} / {frames.length}</bdi></p>
           <button type="button" onClick={() => dialog.current.close()} aria-label={experience.close} autoFocus>×</button>
         </div>
         <div className="gallery-slides">
@@ -64,6 +68,7 @@ export default function PrototypeGallery({ assets, labels, experience }) {
         </div>
         <div className="gallery-toolbar gallery-controls">
           <button type="button" aria-label={experience.previous} onClick={() => advance(-1)}>←</button>
+          <button type="button" aria-label={animation} aria-pressed={playing} onClick={toggle}>{playing ? "Ⅱ" : "▶"}</button>
           <button type="button" aria-label={experience.next} onClick={() => advance(1)}>→</button>
         </div>
       </dialog>

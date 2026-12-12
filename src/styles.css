@@ -771,3 +771,44 @@ body{font-family:Inter,sans-serif}
 .exercise-list article p{grid-column:1/-1;color:var(--muted);font-size:.96rem}
 .exercise-list article{align-content:start}
 .frames img{aspect-ratio:16/9;object-fit:contain;background:#090c1e}
+
+.frame-stack{display:grid;position:relative;overflow:hidden;border-radius:16px}
+.frame-stack img{grid-area:1/1;opacity:0}
+.frame-stack .visible-frame{opacity:1}
+.frame-timer{position:absolute;inset:auto 0 0;height:3px;background:#a7e9ed;transform-origin:left}
+.gallery-grid figure{height:100%}
+.gallery-grid .gallery-trigger img{aspect-ratio:16/9}
+.gallery-dialog img{filter:none}
+.platform-switch{display:flex;grid-column:1/-1;justify-self:center;padding:4px;border:1px solid #57638c;border-radius:24px}
+.platform-switch button{padding:8px 24px;color:var(--muted);background:none;border:none;border-radius:22px;font-weight:600}
+.platform-switch [aria-pressed=true]{color:var(--paper);background:var(--accent)}
+.screens a{align-self:center}
+.screens img{aspect-ratio:9/20;object-fit:contain;background:#000}
+.partner-invite{max-width:76ch;color:var(--muted);margin-bottom:32px;font-size:1.08rem}
+.education-intro h2{max-width:20ch}
+.education-stories article{border-color:var(--line)}
+.education-stories h3{color:#c1c5ff}
+@media(max-width:575px){
+ .frames figcaption{gap:6px;min-height:44px}
+ .frames button{width:36px;height:36px;flex:none}
+ .screens{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .frame-stack img{transition:opacity 850ms ease}
+ .frame-timer{animation:countdown 6.5s linear both}
+ .product-intro:before{animation:orbit-pulse 9s ease-in-out infinite alternate}
+ .screens img{animation:screen-enter .55s ease-out both}
+ .gallery-grid figure{transition:transform .35s ease,box-shadow .35s ease}
+ .gallery-grid figure:hover{transform:translateY(-5px)}
+ @supports(animation-timeline:view()){
+  .education-stories article,.exercise-list article,.training-layout article,.gallery-grid figure,.partner-area,.section h2{
+    animation:section-entry linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 75%;
+  }
+ }
+}
+@keyframes section-entry{from{opacity:.42;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes countdown{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes orbit-pulse{to{transform:translate3d(-3%,4%,0) scale(1.08)}}
+@keyframes screen-enter{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}

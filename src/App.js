@@ -1,3 +1,6 @@
+import EducationSection from "./components/EducationSection";
+import education from "./i18n/education";
+import useSlideshow from "./components/useSlideshow";
 import productFor from "./i18n/product";
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
@@ -92,7 +95,9 @@ export default function App() {
   const [automaticLanguage, setAutomaticLanguage] = useState(deviceLanguage);
   const [language, setLanguage] = useState(savedLanguage);
   const lang = language === "auto" ? automaticLanguage : language;
-  const [frame, setFrame] = useState(0);
+  const [ios, setIos] = useState(true);
+  const { current: frame, advance, toggle, playing, container } = useSlideshow(3);
+  const screens = ios ? ["ios-guide.png", "ios-assistant.jpg"] : ["sessions.png", "catalog.png"];
   const text = messages[lang];
   const project = translations[translationKeys[lang] || lang] || translations.pl;
   const labels = detailsFor(lang);
@@ -141,12 +146,19 @@ export default function App() {
                 <a href="#film"><span aria-hidden="true">▷</span> {videoTitles[lang]}</a>
               </div>
             </div>
-            <figure className="frames">
-              <img src={assets + ["support.png", "class.png", "response.png"][frame]} alt={[labels.captions[6], text.classroom, product.scenarios[0]][frame]} />
+            <figure className="frames" ref={container}>
+              <div className="frame-stack">
+                {["support.png", "class.png", "response.png"].map((file, i) => (
+                  <img key={file} className={frame === i ? "visible-frame" : ""} aria-hidden={frame !== i}
+                    src={assets + file} alt={[labels.captions[6], text.classroom, product.scenarios[0]][i]} />
+                ))}
+                {playing && <i key={frame} className="frame-timer" />}
+              </div>
               <figcaption>
-                <span aria-live="polite">0{frame + 1} / 03　{[labels.captions[6], labels.captions[1], product.scenarios[0]][frame]}</span>
-                <button aria-label={experience.previous} onClick={() => setFrame((frame + 2) % 3)}>←</button>
-                <button aria-label={experience.next} onClick={() => setFrame((frame + 1) % 3)}>→</button>
+                <span aria-live={playing ? "off" : "polite"}>0{frame + 1} / 03　{[labels.captions[6], labels.captions[1], product.scenarios[0]][frame]}</span>
+                <button aria-label={experience.previous} onClick={() => advance(-1)}>←</button>
+                <button aria-label={text.animation} aria-pressed={playing} onClick={toggle}>{playing ? "Ⅱ" : "▶"}</button>
+                <button aria-label={experience.next} onClick={() => advance(1)}>→</button>
               </figcaption>
             </figure>
           </div>
@@ -156,8 +168,9 @@ export default function App() {
             {product.steps.map(([title], i) => <li key={title}><a href={"#stage-" + i}><b>0{i+1}</b>{title}</a></li>)}
           </ol>
         </div>
+        <EducationSection id="purpose" content={education[lang].purpose} />
         <section id="scenarios" className="wrap section exercises">
-          <h2 id="purpose">{experience.title}</h2>
+          <h2>{experience.title}</h2>
           <div className="exercise-list">
             {[experience.sensory, ...product.scenarios].map((name, i) => (
               <article key={name}>
@@ -186,14 +199,23 @@ export default function App() {
               ))}
             </div>
             <figure className="screens">
-              {["sessions", "catalog"].map((file, i) => <a key={file} href={assets + file + ".png"}><img src={assets + file + ".png"} alt={"Android · " + product.steps[i ? 0 : 2][0]} loading="lazy" /></a>)}
-              <figcaption>Accedo　/　Android · PL</figcaption>
+              <div className="platform-switch">
+                <button aria-pressed={ios} onClick={() => setIos(true)}>iOS</button>
+                <button aria-pressed={!ios} onClick={() => setIos(false)}>Android</button>
+              </div>
+              {screens.map((file, i) => (
+                <a key={file} href={assets + file}>
+                  <img src={assets + file} alt={ios ? ["iOS · Instrukcja obsługi", "iOS · Asystent AI"][i] : "Android · " + product.steps[i ? 0 : 2][0]} loading="lazy" />
+                </a>
+              ))}
+              <figcaption>Accedo　/　{ios ? "iOS · PDF v5.0" : "Android"} · PL</figcaption>
             </figure>
           </div>
-          <div id="development" className="wrap"><p className="research">{product.sensor}</p></div>
+          <div className="wrap"><p className="research">{product.sensor}</p></div>
         </section>
-        <PrototypeGallery assets={assets} labels={labels} experience={experience} />
+        <PrototypeGallery assets={assets} labels={labels} experience={experience} animation={text.animation} />
 
+        <EducationSection id="development" content={education[lang].development} />
         <section id="team" className="section people">
           <div className="wrap">
             <h2>{text.ourTeam}</h2>
@@ -250,6 +272,7 @@ export default function App() {
 
         <section id="sponsors" className="sponsor-strip">
           <div className="wrap partner-area">
+            {product.invite && <p className="partner-invite">{product.invite}</p>}
             <h2>{product.partners}</h2>
             <div className="partner-space" aria-hidden="true" />
             <a href={`mailto:${school.email}?subject=Accedo`}>{text.sponsorship} <Arrow /></a>
