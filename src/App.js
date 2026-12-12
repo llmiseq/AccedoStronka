@@ -1,18 +1,14 @@
+import productFor from "./i18n/product";
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
-import SignalField from "./components/SignalField";
-import PageEffects from "./components/PageEffects";
 import AccessibilityWidget from "./components/AccessibilityWidget";
 import CookieNotice from "./components/CookieNotice";
 import GoogleAnalytics from "./components/GoogleAnalytics";
-import EducationSection from "./components/EducationSection";
 import PrototypeGallery from "./components/PrototypeGallery";
 import Documentation from "./components/Documentation";
 import privacyCopy from "./i18n/privacy";
 import messages, { detectLanguage } from "./i18n/showcase";
 import experienceFor from "./i18n/experience";
-import education from "./i18n/education";
-import modulesFor from "./i18n/modules";
 import { detailsFor } from "./i18n/details";
 import { translations } from "./i18n/translations";
 import { openConsentSettingsEvent } from "./analyticsConsent";
@@ -96,11 +92,11 @@ export default function App() {
   const [automaticLanguage, setAutomaticLanguage] = useState(deviceLanguage);
   const [language, setLanguage] = useState(savedLanguage);
   const lang = language === "auto" ? automaticLanguage : language;
-  const [paused, setPaused] = useState(false);
+  const [frame, setFrame] = useState(0);
   const text = messages[lang];
   const project = translations[translationKeys[lang] || lang] || translations.pl;
   const labels = detailsFor(lang);
-  const modules = modulesFor(lang);
+  const product = productFor(lang);
   const experience = experienceFor(lang);
   const mentors = [...project.supervisors.school, ...project.supervisors.academic];
   const privacy = privacyCopy[lang] || privacyCopy.en;
@@ -129,132 +125,81 @@ export default function App() {
 
   return (
     <>
-      <PageEffects language={lang} paused={paused} />
       <AccessibilityWidget language={lang} />
       <GoogleAnalytics />
       <CookieNotice language={lang} />
-      <Header text={text} labels={labels} language={language} setLanguage={setLanguage} />
-      <main className={paused ? "site-main motion-paused" : "site-main"}>
-        <section id="hero" className="hero">
-          <div className="hero-space" aria-hidden="true">
-            <span className="space-word">ACCEDO</span>
-            <svg className="space-stars" viewBox="0 0 1000 500" preserveAspectRatio="none">
-              <g fill="currentColor">
-                <circle cx="85" cy="68" r="1.4"/><circle cx="190" cy="145" r="1"/><circle cx="314" cy="54" r="1.2"/>
-                <circle cx="441" cy="106" r="1"/><circle cx="565" cy="52" r="1.5"/><circle cx="708" cy="132" r="1"/>
-                <circle cx="844" cy="62" r="1.3"/><circle cx="932" cy="167" r="1"/><circle cx="118" cy="338" r="1"/>
-                <circle cx="292" cy="264" r="1.2"/><circle cx="493" cy="392" r="1"/><circle cx="648" cy="286" r="1.4"/>
-                <circle cx="826" cy="375" r="1"/><circle cx="946" cy="302" r="1.2"/>
-              </g>
-            </svg>
-          </div>
-          <div className="hero-orbit" aria-hidden="true">
-            <span className="orbit-ring orbit-ring-one" />
-            <span className="orbit-ring orbit-ring-two" />
-            <span className="orbit-node orbit-node-one" />
-            <span className="orbit-node orbit-node-two" />
-            <span className="orbit-node orbit-node-three" />
-          </div>
-          <div className="wrap hero-layout">
-            <div className="hero-copy">
+      <Header text={{...text, sponsors: product.partners}} labels={labels} language={language} setLanguage={setLanguage} />
+      <main className="site-main">
+        <section id="hero" className="product-intro">
+          <div className="wrap intro-grid">
+            <div>
+              <span className="overline"><i /> Accedo · VR</span>
               <h1>{text.title}</h1>
               <p>{text.lead}</p>
-              <div className="hero-links">
+              <div className="intro-actions">
                 <a className="button button-accent" href="#about">{text.learn} <Arrow down /></a>
-                <a className="text-link" href={school.article} lang="pl">Accedo na stronie szkoły <Arrow /></a>
+                <a href="#film"><span aria-hidden="true">▷</span> {videoTitles[lang]}</a>
               </div>
             </div>
-            <div className="hero-figure">
-              <div className="signal-panel">
-                <SignalField paused={paused} />
-                <button type="button" className="motion-button" aria-label={text.animation} aria-pressed={!paused} title={text.animation} onClick={() => setPaused(value => !value)}>
-                  <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
-                </button>
-              </div>
-            </div>
+            <figure className="frames">
+              <img src={assets + ["support.png", "class.png", "response.png"][frame]} alt={[labels.captions[6], text.classroom, product.scenarios[0]][frame]} />
+              <figcaption>
+                <span aria-live="polite">0{frame + 1} / 03　{[labels.captions[6], labels.captions[1], product.scenarios[0]][frame]}</span>
+                <button aria-label={experience.previous} onClick={() => setFrame((frame + 2) % 3)}>←</button>
+                <button aria-label={experience.next} onClick={() => setFrame((frame + 1) % 3)}>→</button>
+              </figcaption>
+            </figure>
           </div>
         </section>
-
-        <section id="about" className="section practice">
-          <div className="wrap practice-layout">
-            <div data-reveal>
+        <div className="wrap" id="about">
+          <ol className="journey">
+            {product.steps.map(([title], i) => <li key={title}><a href={"#stage-" + i}><b>0{i+1}</b>{title}</a></li>)}
+          </ol>
+        </div>
+        <section id="scenarios" className="wrap section exercises">
+          <h2 id="purpose">{experience.title}</h2>
+          <div className="exercise-list">
+            {[experience.sensory, ...product.scenarios].map((name, i) => (
+              <article key={name}>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d={[
+                  "M3 14v4m5-9v14m5-19v24m6-20v16m5-13v10m5-7v4",
+                  "M2 17h7l4-12 6 22 4-14 2 4h5",
+                  "M11 28v-5l-5-1 2-6H4l4-6a10 10 0 1 1 16 11v7M15 12h8m-4-4v8",
+                  "M5 9h22m-19 0 2 19h12l2-19M12 9V5h8v4m-6 5v9m4-9v9"
+                ][i]} /></svg>
+                <h3>{name}</h3>
+                {product.prompts && <p>{product.prompts[i]}</p>}
+                {i < 2 && <img loading="lazy" src={assets + (i ? "response.png" : "class.png")} alt="" />}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="technology" className="section training">
+          <div className="wrap training-layout">
+            <div>
+              <span className="overline">iOS　/　Android　/　VR</span>
               <h2>{text.practice}</h2>
-              <p>{text.description}</p>
-            </div>
-            <ol className="steps">
-              {text.steps.map(step => <li key={step} data-reveal data-scroll-motion>{step}</li>)}
-            </ol>
-          </div>
-        </section>
-
-        <EducationSection id="purpose" content={education[lang].purpose} />
-
-        <section id="scenarios" className="section scenario-section">
-          <svg className="technology-backdrop scenario-tech-backdrop" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1">
-              <path d="M600 200 0 620M600 200 120 620M600 200 240 620M600 200 360 620M600 200 480 620M600 200 600 620M600 200 720 620M600 200 840 620M600 200 960 620M600 200 1080 620M600 200 1200 620" />
-              <path d="M0 270H1200M0 330H1200M0 405H1200M0 500H1200M0 610H1200" />
-              <ellipse cx="600" cy="235" rx="420" ry="150" />
-              <ellipse cx="600" cy="235" rx="300" ry="106" />
-            </g>
-            <g fill="currentColor"><circle cx="600" cy="200" r="4"/><circle cx="900" cy="240" r="3"/><circle cx="380" cy="180" r="3"/></g>
-          </svg>
-          <canvas className="scenario-backdrop" aria-hidden="true" />
-          <div className="wrap scenario-layout">
-            <div className="scenario-intro" data-reveal>
-              <h2>{experience.title}</h2>
-              <p>{experience.intro}</p>
-            </div>
-            <div className="scenario-grid" style={{ "--scenario-count": experience.topics.length }}>
-              {experience.topics.map(({ title, description }, index) => (
-                <article key={title} data-scroll-step data-step-index={String(index + 1).padStart(2, "0")} data-reveal data-scroll-motion>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+              {product.steps.map(([title, body], i) => (
+                <article key={title} id={"stage-" + i}>
+                  <h3><b>0{i+1}</b>{title}</h3><p>{body}</p>
                 </article>
               ))}
             </div>
+            <figure className="screens">
+              {["sessions", "catalog"].map((file, i) => <a key={file} href={assets + file + ".png"}><img src={assets + file + ".png"} alt={"Android · " + product.steps[i ? 0 : 2][0]} loading="lazy" /></a>)}
+              <figcaption>Accedo　/　Android · PL</figcaption>
+            </figure>
           </div>
+          <div id="development" className="wrap"><p className="research">{product.sensor}</p></div>
         </section>
-
-        <section id="technology" className="section technology-section">
-          <svg className="technology-backdrop" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M80 300H340C390 300 390 220 450 220H650C710 220 710 340 770 340H1120" />
-              <path d="M80 318H325C385 318 405 238 460 238H640C695 238 720 358 785 358H1120" opacity=".55" />
-              <rect x="160" y="246" width="130" height="84" rx="25" />
-              <path d="M183 246 196 224H254L267 246M182 330 194 347H256L268 330" />
-              <rect x="515" y="169" width="108" height="102" rx="12" />
-              <path d="M537 198H600M537 218H590M537 238H576" />
-              <rect x="900" y="286" width="108" height="112" rx="12" />
-              <path d="M923 316H985M923 337H985M923 358H971" />
-              <circle cx="450" cy="229" r="8" /><circle cx="770" cy="349" r="8" />
-            </g>
-            <g fill="currentColor"><circle cx="80" cy="309" r="5"/><circle cx="1120" cy="349" r="5"/></g>
-          </svg>
-          <div className="wrap">
-            <h2 data-reveal>{labels.tech}</h2>
-            <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 technology-grid">
-              {modules.map(({ title, description }) => (
-                <div className="col" key={title}>
-                  <article data-reveal data-scroll-motion>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </article>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <EducationSection id="development" content={education[lang].development} />
         <PrototypeGallery assets={assets} labels={labels} experience={experience} />
 
         <section id="team" className="section people">
           <div className="wrap">
-            <h2 data-reveal>{text.ourTeam}</h2>
+            <h2>{text.ourTeam}</h2>
             <ul className="people-list">
               {project.team.members.map(member => (
-                <li className="team-card" key={member.email} data-reveal>
+                <li className="team-card" key={member.email}>
                   <a className="team-email" href={`mailto:${member.email}`}>
                     <strong>{member.name}</strong><span><bdi>{member.email}</bdi><Arrow /></span>
                   </a>
@@ -264,19 +209,19 @@ export default function App() {
             </ul>
             <div className="support-grid">
               <section id="supervisors">
-                <h3 data-reveal>{text.support}</h3>
+                <h3>{text.support}</h3>
                 {mentors.map(({ name, role }, index) => (
-                  <div className="support-row" key={name} data-reveal>
+                  <div className="support-row" key={name}>
                     <strong>{name}</strong>
                     <p>{text.roles?.[index] || role}</p>
                   </div>
                 ))}
               </section>
               <section id="institutions">
-                <h3 data-reveal>{text.partners}</h3>
+                <h3>{text.partners}</h3>
                 <div className="institution-cards">
                 {project.institutions.items.map((institution, index) => (
-                  <a className={`institution-card${index === 0 ? " institution-card-featured" : ""}`} href={institution.url} key={institution.url} data-reveal>
+                  <a className={`institution-card${index === 0 ? " institution-card-featured" : ""}`} href={institution.url} key={institution.url}>
                     <span className="institution-card-logo">
                       <img className={index === 0 ? "institution-logo-school" : "institution-logo-university"} src={assets + ["sobieski.png", "us_logo.png"][index]} alt="" loading="lazy" />
                     </span>
@@ -296,21 +241,18 @@ export default function App() {
 
         <section id="film" className="section film-section" aria-labelledby="film-title">
           <div className="wrap">
-            <h2 id="film-title" data-reveal>{videoTitles[lang]}</h2>
-            <video data-reveal className="project-film" lang="pl" aria-labelledby="film-title" controls playsInline preload="none" poster={assets + "accedo-film-poster.jpg"}>
+            <h2 id="film-title">{videoTitles[lang]}</h2>
+            <video className="project-film" lang="pl" aria-labelledby="film-title" controls playsInline preload="none" poster={assets + "accedo-film-poster.jpg"}>
               <source src={assets + "accedo-film.mp4"} type="video/mp4" />
             </video>
           </div>
         </section>
 
         <section id="sponsors" className="sponsor-strip">
-          <div className="wrap sponsor-inner">
-            <div className="sponsor-heading">
-              <p className="sponsor-eyebrow">{text.sponsorKicker}</p>
-              <h2>{text.sponsors}</h2>
-              <p>{text.sponsorLead}</p>
-            </div>
-            <a className="sponsor-contact" href={`mailto:${school.email}?subject=${encodeURIComponent("Zapytanie o sponsoring projektu Accedo")}`}>{text.sponsorship}<Arrow /></a>
+          <div className="wrap partner-area">
+            <h2>{product.partners}</h2>
+            <div className="partner-space" aria-hidden="true" />
+            <a href={`mailto:${school.email}?subject=Accedo`}>{text.sponsorship} <Arrow /></a>
           </div>
         </section>
 
@@ -320,11 +262,11 @@ export default function App() {
       <footer id="contact" className="site-footer">
         <div className="wrap footer-inner">
           <div>
-            <h2 data-reveal>{text.invitation}</h2>
-            <h3 className="contact-team-title" data-reveal>{text.ourTeam}</h3>
+            <h2>{text.invitation}</h2>
+            <h3 className="contact-team-title">{text.ourTeam}</h3>
             <ul className="contact-members">
               {project.team.members.map(member => (
-                <li key={member.email} data-reveal>
+                <li key={member.email}>
                   <a href={`mailto:${member.email}`}>
                     <strong>{member.name}</strong><bdi>{member.email}</bdi><Arrow />
                   </a>
@@ -333,10 +275,11 @@ export default function App() {
             </ul>
           </div>
           <div lang="pl">
-            <address className="school-contact" data-reveal>
+            <address className="school-contact">
               <a className="text-link" href={school.url}>{school.name} <Arrow /></a>
               <a className="school-email" href={`mailto:${school.email}`}><bdi>{school.email}</bdi></a>
             </address>
+            <a className="text-link" href={school.article} lang="pl">Accedo na stronie szkoły <Arrow /></a>
             <details className="school-records">
               <summary>Adres, telefony i dane urzędowe</summary>
               <p><strong>Adres:</strong> ul. Harcerska 12, 44-335 Jastrzębie-Zdrój</p>

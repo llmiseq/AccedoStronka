@@ -350,20 +350,6 @@ html { scroll-padding-top: var(--header-offset, 84px); }
   .gallery-grid figcaption { padding: 8px 9px; overflow-wrap: anywhere; }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .site-main:not(.motion-paused) .gallery-trigger img {
-      animation: gallery-depth linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
-@keyframes gallery-depth {
-  from { scale: 1.08; translate: 0 2%; }
-  to { scale: 1.08; translate: 0 -2%; }
-}
-
 .technology-grid article,
 .gallery-grid figure,
 .scenario-grid article,
@@ -623,19 +609,6 @@ html { scroll-padding-top: var(--header-offset, 84px); }
 .gallery-slides .active-slide { opacity: 1; z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-slides img { transition: opacity 380ms ease-in-out; }
-  @supports (animation-timeline: view()) {
-    .site-main:not(.motion-paused) :is(.scenario-grid article, .technology-grid article,
-      .gallery-grid figure, .steps li, .education-stories article, .people-list li,
-      .support-row, .section h2, .sponsor-inner) {
-      animation: scroll-dissolve linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
-@keyframes scroll-dissolve {
-  0%, 100% { opacity: 1; transform: translateY(8px) scale(.99); }
-  18%, 82% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .school-contact .school-email { color: var(--accent); font-size: clamp(1.1rem, 2vw, 1.6rem); text-decoration: underline; text-underline-offset: .2em; }
@@ -708,3 +681,93 @@ html { scroll-padding-top: var(--header-offset, 84px); }
   .scenario-grid article::before { inset-inline-start: -35px; width: 24px; height: 24px; font-size: .64rem; }
   .sponsor-inner { padding: 21px 17px; }
 }
+
+/* Product page, based on the printed Accedo identity */
+@font-face{font-family:Inter;src:url('../public/assets/inter-latin-wght-normal.woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url('../public/assets/inter-latin-ext-wght-normal.woff2');unicode-range:U+0100-024F;font-weight:100 900;font-display:swap}
+@font-face{font-family:Space;src:url('../public/assets/space-grotesk-latin-wght-normal.woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Space;src:url('../public/assets/space-grotesk-latin-ext-wght-normal.woff2');unicode-range:U+0100-024F;font-weight:300 700;font-display:swap}
+:root{--paper:#10132b;--dark:#191f3d;--line:#384065;--accent:#b9baff;--muted:#ced3eb;--heading:Space,Inter,sans-serif}
+body{font-family:Inter,sans-serif}
+.brand{position:relative;width:120px;height:32px;overflow:hidden;flex:none}
+.brand img,.brand:after{position:absolute;width:160px;height:160px;left:-19px;top:-60px;max-width:none}
+.brand img{filter:brightness(0) invert(1);clip-path:inset(0 28% 0 0)}
+.brand:after{content:"";background:url('../public/assets/logo.png') center/contain;clip-path:inset(0 0 0 72%)}
+.header-inner{min-height:80px}
+.site-nav{gap:clamp(12px,2vw,32px)}
+.site-nav a{font-size:.875rem;font-weight:500}
+.product-intro{overflow:hidden;position:relative;isolation:isolate}
+.product-intro:before,.product-intro:after{content:"";position:absolute;z-index:-1;right:-8vw;top:-28vw;width:60vw;aspect-ratio:1;border:1px solid #393e69;border-radius:50%;box-shadow:0 0 0 28px var(--paper),0 0 0 29px #34395e,0 0 0 57px var(--paper),0 0 0 58px #313659,0 0 0 86px var(--paper),0 0 0 87px #292f51}
+.product-intro:after{box-shadow:none;width:54vw;right:-5vw;top:-25vw}
+.intro-grid,.training-layout{display:grid;grid-template-columns: .87fr 1.13fr;gap:5%;align-items:center;padding-block:clamp(56px,6vw,102px)}
+.overline{display:flex;align-items:center;gap:10px;font:650 .76rem Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#92e7e4;margin-bottom:20px}
+.overline i{width:7px;height:7px;background:currentColor;border-radius:50%}
+.intro-grid h1{font:700 clamp(3rem,5.1vw,4.85rem)/1.01 var(--heading);letter-spacing:-.055em;text-wrap:balance}
+.intro-grid p,.training p{color:var(--muted);max-width:49ch;margin:22px 0;font-size:1.04rem}
+.intro-actions,.frames figcaption,.intro-actions a,.partner-area a{display:flex;align-items:center;gap:10px}
+.intro-actions{gap:24px;flex-wrap:wrap;margin-top:30px;font-size:.92rem;font-weight:600}
+.intro-actions .button{background:#b8baff;color:#10132b;border-radius:9px;padding:14px 20px}
+.intro-actions a:hover,.partner-area a:hover{color:#92e7e4}
+.intro-actions .button:hover{color:#10132b;background:#d2d3ff}
+.frames img,.exercise-list img{width:100%;border-radius:16px;border:1px solid #606691;aspect-ratio:auto}
+.frames figcaption,.screens figcaption{color:var(--muted);font-size:.85rem;margin-top:14px}
+.frames figcaption span{flex:1}
+.frames button{border-radius:50%;border:1px solid #59608a;background:var(--paper);color:white;width:40px;height:40px;font-size:1.2rem}
+.frames button:hover{background:#39416a}
+.journey,.exercise-list,.screens{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:0;margin:0}
+.journey{border:1px solid #394066;background:#1e2547;border-radius:14px;padding-block:24px}
+.journey li+li{border-inline-start:1px solid #454c74}
+.journey a,.training h3{display:flex;align-items:center;gap:18px;font:650 1.12rem var(--heading)}
+.journey a{padding:9px 2vw}
+.journey a:hover,.journey b,.training b{color:#a7e9ed}
+.exercise-list,.screens{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.exercises h2,.training h2,.site-main h2,.site-footer h2{font-family:var(--heading);font-size:clamp(2rem,3.35vw,3rem);letter-spacing:-.04em}
+.exercises h2,.training h2{margin-bottom:32px}
+.exercise-list article{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:16px;padding:24px;background:#1a203e;border:1px solid var(--line);border-radius:14px}
+.exercise-list svg{stroke:#b7bcff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.exercise-list img{grid-column:1/-1;border-radius:8px}
+.training,.site-footer,.downloads-section{background:#171d39}
+.training-layout{padding-block:0;grid-template-columns:1.2fr .8fr}
+.training article{border-top:1px solid var(--line);padding-top:20px}
+.training p{margin:10px 0 22px;max-width:62ch;font-size:1rem}
+.screens img{width:100%;border-radius:18px;border:1px solid #56608b}
+.screens figcaption{grid-column:1/-1;text-align:center;margin:0}
+.training .research{max-width:none;padding:22px 0 0;border-top:1px solid var(--line);margin:24px 0 0}
+#sponsors{background:var(--paper)}
+.partner-area h2{font:600 1rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
+.partner-space{height:104px;border:1px solid #525b85;border-radius:12px;margin:16px 0}
+.partner-area a{width:fit-content;color:var(--accent);font-size:.9rem}
+.gallery-grid .gallery-trigger img{object-fit:contain;filter:none;transform:none;scale:1}
+@media(max-width:960px){
+ .intro-grid,.training-layout{grid-template-columns:1fr;gap:32px}
+ .intro-grid{padding-block:40px}
+ .screens{max-width:460px;margin:auto}
+ .journey a{font-size:1rem;gap:10px}
+ .site-header{position:relative}
+ html{scroll-padding-top:12px}
+}
+@media(max-width:700px){
+ .header-inner>.site-nav{flex-wrap:wrap;gap:10px 16px}
+ .site-nav a{font-size:.8rem}
+ .intro-grid h1{font-size:clamp(2.4rem,10vw,3.5rem)}
+ .intro-actions{gap:14px;font-size:.82rem}
+ .intro-actions .button{padding:11px 14px;font-size:.85rem}
+ .journey,.exercise-list{grid-template-columns:1fr}
+ .journey{padding:6px 16px}
+ .journey li+li{border:0;border-top:1px solid var(--line)}
+ .journey a{padding:15px 0}
+ .exercise-list article{padding:16px}
+ .screens{gap:10px}
+ .frames figcaption{font-size:.75rem}
+}
+
+@media(max-width:700px){
+ .journey a{padding-inline-end:38px}
+ .header-inner>.site-nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center}
+ .site-nav a{line-height:1.35}
+}
+.high-contrast .site-main :is(article,.journey,.partner-space){border-color:var(--line)}
+.high-contrast .site-main :is(p,h3,figcaption){color:white}
+.exercise-list article p{grid-column:1/-1;color:var(--muted);font-size:.96rem}
+.exercise-list article{align-content:start}
+.frames img{aspect-ratio:16/9;object-fit:contain;background:#090c1e}

@@ -7,8 +7,7 @@ const languageNames = {
 export function Brand() {
   return (
     <a href="#hero" className="brand" aria-label="Accedo">
-      <span className="brand-mark" aria-hidden="true" />
-      accedo
+      <img src={process.env.PUBLIC_URL + "/assets/logo.png"} alt="Accedo" />
     </a>
   );
 }

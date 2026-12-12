@@ -36,13 +36,13 @@ export default function PrototypeGallery({ assets, labels, experience }) {
   return (
     <section id="gallery" className="section gallery-section" aria-labelledby="gallery-title">
       <div className="wrap">
-        <h2 id="gallery-title" data-reveal>{labels.gallery}</h2>
+        <h2 id="gallery-title">{labels.gallery}</h2>
         <div className="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 gallery-grid">
           {frames.map((frame, index) => (
             <div className="col" key={frame.name}>
-              <figure data-reveal data-scroll-motion>
+              <figure data-scroll-motion>
                 <button className="gallery-trigger" type="button" onClick={event => open(event, index)} aria-label={`${experience.enlarge}: ${labels.captions[index]}`}>
-                  <img src={frameUrl(index)} alt="" width="960" height="540" loading="lazy" />
+                  <img src={frameUrl(index)} alt="" width="960" height="540" />
                   <span className="gallery-enlarge" aria-hidden="true">↗</span>
                 </button>
                 <figcaption>{labels.captions[index]}</figcaption>

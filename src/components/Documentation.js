@@ -29,7 +29,7 @@ export default function Documentation({ lang, assets }) {
   return (
     <section id="downloads" className="section downloads-section" aria-labelledby="downloads-title">
       <div className="wrap downloads-inner">
-        <div className="downloads-heading" data-reveal>
+        <div className="downloads-heading">
           <p className="downloads-kicker">{kickerCopy[lang] || kickerCopy.en}</p>
           <h2 id="downloads-title">{title}</h2>
           <p>{description}</p>
