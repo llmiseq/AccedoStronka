@@ -291,7 +291,14 @@ export default function App() {
         <section id="sponsors" className="sponsor-strip">
           <div className="wrap partner-area">
             <h2>{product.partners}</h2>
-            <div className="partner-space" aria-hidden="true" />
+            <div className="partner-space">
+              <a href="https://jzwik.pl/dlaczego-warto-pic-kranowke/" target="_blank" rel="noopener noreferrer">
+                <img src={assets + "jzwik.svg"} alt="Wodociągi Jastrzębie-Zdrój · Piję wodę prosto z kranu" lang="pl" />
+              </a>
+              <a href="https://www.bielaszka.pl/" target="_blank" rel="noopener noreferrer">
+                <img src={assets + "bielaszka.jpg"} alt="PTHU Bielaszka" />
+              </a>
+            </div>
             <a href={`mailto:${school.email}?subject=Accedo`}>{text.sponsorship} <Arrow /></a>
           </div>
         </section>

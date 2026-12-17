@@ -742,7 +742,27 @@ body{font-family:Inter,sans-serif}
 @media(max-width:900px){.system-modules,.system-summary{grid-template-columns:1fr}}
 #sponsors{background:var(--paper)}
 .partner-area h2{font:600 1rem Inter,sans-serif;letter-spacing:0;color:var(--muted)}
-.partner-space{height:104px;border:1px solid #525b85;border-radius:12px;margin:16px 0}
+.partner-space {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: white;
+  border-radius: 12px;
+  margin-block: 16px;
+  padding-block: clamp(14px, 2vw, 24px);
+}
+.partner-area .partner-space a {
+  width: 100%;
+  justify-content: center;
+  padding: 4px clamp(12px, 3vw, 36px);
+  outline-offset: -3px;
+}
+.partner-space a + a { border-inline-start: 1px solid #d5daeb; }
+.partner-space img { width: 100%; max-width: 226px; height: clamp(54px, 8vw, 86px); object-fit: contain; }
+.partner-space a:focus-visible { outline-color: #244b9a; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .partner-space img { transition: transform 220ms ease; }
+  .partner-space a:hover img { transform: scale(1.04); }
+}
 .partner-area a{width:fit-content;color:var(--accent);font-size:.9rem}
 .gallery-grid .gallery-trigger img{object-fit:contain;filter:none;transform:none;scale:1}
 @media(max-width:960px){
